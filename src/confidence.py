@@ -54,7 +54,10 @@ DERIVED_FROM = {
     "ekuitas": ("total_ekuitas", "kepentingan_non_pengendali"),
 }
 
-NON_NUMERIC = ("period_end_date", "currency", "reporting_scale", "statement_scope")
+NON_NUMERIC = (
+    "period_end_date", "currency", "reporting_scale", "statement_scope",
+    "fx_rate_quoted", "fx_rate_unit_idr", "fx_rate_direction", "fx_rate_evidence",
+)
 
 
 @dataclass
@@ -126,23 +129,21 @@ def _derived_from(extraction) -> dict:
     if components:
         derived["total_share"] = ("total_share_components",)
         derived["saham_ditempatkan"] = ("total_share_components",)
-    components_derive_current = (
-        getattr(extraction, "_utang_bank_current_from_components", False)
-        or (getattr(extraction, "utang_bank_bagian_lancar", None) is None
-            and getattr(extraction, "utang_bank_bagian_lancar_components", None)))
-    if components_derive_current:
-        derived["utang_bank_bagian_lancar"] = ("utang_bank_bagian_lancar_components",)
-    # Grade the final sum directly on the printed bank lender lines when a note
-    # supplied components. This avoids depending on another derived score's iteration
-    # order, while keeping balance-sheet scalars as sources when no list was returned.
+    # Grade the final sum directly on the printed bank lender lines when the loan note
+    # supplied them (derive_fields then replaced the statement row). This avoids
+    # depending on another derived score's iteration order, while keeping
+    # balance-sheet scalars as sources when no list was used. An empty list is a nil
+    # with nothing printed to check, so the scalar stays the source.
     bank_sources = []
     for scalar, component_list in (
-            ("utang_bank_jangka_pendek", ""),
+            ("utang_bank_jangka_pendek", "utang_bank_jangka_pendek_components"),
             ("utang_bank_bagian_lancar", "utang_bank_bagian_lancar_components")):
-        if (component_list and getattr(extraction, component_list, None)
-                and (getattr(extraction, scalar, None) is None
-                     or (scalar == "utang_bank_bagian_lancar"
-                         and components_derive_current))):
+        components = getattr(extraction, component_list, None)
+        from_components = components and (
+            getattr(extraction, f"_{scalar}_from_components", False)
+            or getattr(extraction, scalar, None) is None)
+        if from_components:
+            derived[scalar] = (component_list,)
             bank_sources.append(component_list)
         elif getattr(extraction, scalar, None) is not None:
             bank_sources.append(scalar)

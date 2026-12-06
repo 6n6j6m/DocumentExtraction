@@ -122,6 +122,7 @@ CATATAN_COLUMNS = ["periode", "file", "status", "terisi", "abstain", "issues",
                    "catatan_pipeline", "kurs", "sumber_kurs", "tanggal_harga", "harga",
                    "catatan_harga", "model"]
 MISSING_FILL = "FFF4CCCC"      # blank: abstained or not found
+NA_FILL = "FFE0E0E0"           # blank on purpose: the field does not apply (banks)
 KEPT_FILL = "FFFFE0B2"         # a hand-entered value kept against the pipeline's
 
 
@@ -444,6 +445,11 @@ def write_workbook(path: Path, ticker: str, csv_rows: dict, prices: dict,
                 cell.comment = Comment(f"Nilai ini diisi manual dan dipertahankan. Pipeline "
                                        f"membaca {kept[(period, field)]:,}. Jalankan dengan "
                                        f"--overwrite untuk mengganti.", "pdf_to_excel")
+            elif cell.value is None and row_data is not None and \
+                    field in str(row_data.get("not_applicable") or "").split():
+                cell.fill = PatternFill("solid", fgColor=NA_FILL)
+                cell.comment = Comment("Tidak berlaku untuk emiten ini (bank): dikosongkan "
+                                       "sesuai keputusan user 2026-11-17.", "pdf_to_excel")
             elif cell.value is None:
                 cell.fill = missing_fill
                 if field == "harga_saham":

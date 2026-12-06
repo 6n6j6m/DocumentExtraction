@@ -179,24 +179,46 @@ Example amounts are placeholders built from repeating digits (111.111.111,
 --------------------------------------------------------------------------------
 6. utang_bank_jangka_pendek  and  utang_bank_bagian_lancar   (report both separately)
 
-   MEANING      Interest-bearing borrowings from BANKS and NON-BANK FINANCIAL
-                INSTITUTIONS that fall due within one year. Report these two amounts:
-                  (a) borrowings that were short-term to begin with, and
-                  (b) the portion of long-term bank or financial-institution borrowings
-                      falling due within the next year.
+   MEANING      Interest-bearing BANK borrowings that fall due within one year.
+                Report these two amounts:
+                  (a) bank borrowings that were short-term to begin with, and
+                  (b) the portion of long-term bank borrowings falling due within
+                      the next year.
    POSITION     Both live inside the CURRENT liabilities block. (b) sits under a
                 sub-heading that says, in effect, "the current portion of long-term
                 liabilities".
-   DISAMBIGUATE Include loans from both banks and non-bank financial institutions
-                (including finance companies). A combined row such as "Utang Bank dan
-                Lembaga Keuangan Non-Bank" is valid for its maturity section. Exclude
-                leases, employee benefits, trade payables, other non-financial
-                liabilities, and long-term remainder.
+   DISAMBIGUATE Decide by what the borrowing IS, not by matching words. Ask: is
+                this interest-bearing money borrowed from a bank? Use everything on
+                the pages -- the row label, its note reference, the heading it sits
+                under, and any note text or table that names the lender or calls the
+                same figure "bank loans".
+                  - Bank debt: rows naming a bank; and a generic "Pinjaman" / "Loans" row
+                    whose loan is, on the evidence, bank borrowing -- e.g. its note
+                    shows it as "Utang bank / Bank loans" or the bank facilities
+                    restructured into tranches. THE LENDER MUST BE A BANK (user rule
+                    2026-12-06): a row or note that mixes bank and non-bank lenders --
+                    a combined "Utang Bank dan Lembaga Keuangan Non-Bank" row, or a
+                    "Pinjaman" row whose note lists Deutsche Bank and Mandiri beside
+                    TIS Petroleum or Indies Special Opportunities -- counts only its
+                    bank lenders. A loan-note page, when selected, lists them: use
+                    the utang_bank_*_components fields (printed in the bank-note
+                    request) rather than the mixed row.
+                  - Not bank debt, whatever the wording: borrowing whose substance is
+                    another lender or form -- consumer financing ("Utang pembiayaan
+                    konsumen"), finance companies (PT Clipan Finance, PT Sahabat
+                    Finansial), non-bank financial institutions, trading partners and
+                    funds, asset-purchase financing, musyarakah, leases, bonds/sukuk,
+                    loans from related parties or shareholders, employee benefits,
+                    trade payables, other non-financial liabilities.
+                  - A generic "Pinjaman"/"Loans" row with no evidence either way on
+                    these pages (no lender named, no note): still report it, and say in
+                    evidence that the lender is not shown.
+                Never the long-term remainder.
    WORDING      (a) "Utang bank jangka pendek" | "Pinjaman bank jangka pendek" |
-                    "Short-term bank or finance-company loans"
+                    "Short-term bank loans"
                 (b) under "Bagian lancar atas liabilitas jangka panjang:" or
                     "Liabilitas jangka panjang yang jatuh tempo dalam satu tahun:",
-                    the row naming a bank or financial-institution loan.
+                    the row naming a bank loan.
    TRAP         A long-term remainder may exist in the NON-CURRENT block, under a
                 heading like "Liabilitas jangka panjang, setelah dikurangi bagian
                 lancar". It is the remainder due beyond one year and must be
@@ -206,18 +228,19 @@ Example amounts are placeholders built from repeating digits (111.111.111,
    NIL vs MISSING
                 A dash "-" in the current-period column means the amount is NIL, and
                 nil is a fact worth reporting. If you can see the current-liabilities
-                section and it contains no qualifying financial-institution borrowing
-                -- because the borrowings block lists only leases, or because the loan row's
+                section and it contains no qualifying bank borrowing
+                -- because the borrowings block lists only leases or finance-company debt, or because the loan row's
                 current-period column is a dash -- report 0, not null. Report null
                 only when you cannot see the section well enough to tell. The
                 difference matters downstream: 0 says "this company has no qualifying
-                financial-institution debt"; null says "we could not read it".
+                bank debt"; null says "we could not read it".
    NOTE         Report the two figures separately and do NOT add them yourself.
    EXAMPLE      Liabilitas Jangka Pendek                    <- section
                   Utang bank jangka pendek     555.555.555  -> utang_bank_jangka_pendek
                   Bagian lancar atas liabilitas jangka panjang:
                     Utang Bank / Lembaga Keuangan Non-Bank 666.666.666 -> utang_bank_bagian_lancar
-                    Liabilitas sewa            123.123.123  -> NOT financial-institution debt, ignore
+                    Utang pembiayaan konsumen  122.222.222  -> NOT bank debt, ignore
+                    Liabilitas sewa            123.123.123  -> NOT bank debt, ignore
                 Liabilitas Jangka Panjang, setelah dikurangi bagian lancar:
                     Utang bank                 777.777.777  -> IGNORE, due beyond 1 year
 
@@ -408,6 +431,7 @@ Valid JSON, null for anything not found on these pages.
   "liabilitas": null,
   "utang_bank_jangka_pendek": 555555555,
   "utang_bank_bagian_lancar": 666666666,
+  "utang_bank_jangka_pendek_components": null,
   "utang_bank_bagian_lancar_components": null,
   "total_ekuitas": 900000000,
   "kepentingan_non_pengendali": 11111111,
@@ -510,13 +534,17 @@ kas                         "Kas dan setara kas" on the balance sheet, unrestric
                             (Pihak berelasi / Pihak ketiga), cite each as a component.
 liabilitas                  the grand total of liabilities, not "Total Liabilitas dan
                             Ekuitas" and not the current subtotal.
-utang_bank                  BANK and non-bank FINANCIAL-INSTITUTION loans due within
-                            one year: short-term loans PLUS the current portion of
-                            long-term loans. Cite each row as a component. Never the
-                            non-current remainder; maturity section headings decide.
-                            Leases, employee benefits and other non-financial liabilities
-                            are excluded. A dash is nil: cite it as printed_value "0"
-                            with its page.
+utang_bank                  BANK loans due within one year: short-term loans PLUS the
+                            current portion of long-term loans. Cite each row as a
+                            component. Never the non-current remainder; maturity section
+                            headings decide. Judge by substance, not wording: a
+                            combined "bank and non-bank financial institution" row counts
+                            only for its bank lenders (loan note); a generic
+                            "Pinjaman"/"Loans" row counts when it is bank
+                            borrowing (its note calls it bank loans); separate consumer-financing,
+                            asset-financing, musyarakah, lease, employee-benefit and
+                            other non-financial rows do not. A dash is nil: cite it as
+                            printed_value "0" with its page.
 ekuitas                     equity attributable to owners of the PARENT, excluding the
                             non-controlling interest. If the subtotal is printed, cite
                             it. If not, cite "Total Ekuitas" with sign + and the

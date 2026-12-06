@@ -26,8 +26,8 @@ Some dollar filers print no rate at all (ESSA, APEX). Their notes name
 the rate they apply -- Bank Indonesia's middle rate on the reporting date -- so
 `fx_for_filing` falls back to that published figure, recorded per quarter end in
 data/fx_rates_bi.csv by scripts/fetch_fx_rates.py, and labels it as such. It never
-replaces a rate the filing states, except to sharpen one quoted too coarsely to be
-exact (MEDC's "0,000060") when BI's rate lies inside that quote's rounding.
+replaces a rate the filing states, even one quoted coarsely (MEDC's "0,000060"): the
+filing's own rate is the convention (user decision 2026-12-02, CP64).
 """
 
 import csv
@@ -237,19 +237,110 @@ def reference_fx_rate(period_end: str, path: Path = REFERENCE_RATES) -> Optional
                   decimals=2, quoted_value=rate)
 
 
+def _decimals_for_quote(quoted: float, evidence: Optional[str]) -> int:
+    """Decimal place count of `quoted`, preserving trailing zeroes from `evidence`."""
+    if isinstance(evidence, str) and evidence:
+        for token in _RATE_VALUE.findall(evidence):
+            try:
+                value, places = _decimal(token)
+            except ValueError:
+                continue
+            if value > 0 and abs(value - quoted) <= max(1e-9, abs(quoted) * 1e-6):
+                return places
+    text = f"{quoted:.10f}".rstrip("0")
+    return len(text.split(".")[1]) if "." in text else 0
+
+
+def fx_from_extraction(extraction, *, page: Optional[int] = None) -> Optional[FxRate]:
+    """Build an FxRate from the AI agent's extracted FX fields, or None if absent/invalid."""
+    if extraction is None:
+        return None
+    quoted_raw = getattr(extraction, "fx_rate_quoted", None)
+    if quoted_raw is None:
+        return None
+    try:
+        quoted = float(quoted_raw)
+    except (TypeError, ValueError):
+        return None
+    if quoted <= 0:
+        return None
+
+    direction = str(getattr(extraction, "fx_rate_direction", None) or "").strip().lower()
+    unit_raw = getattr(extraction, "fx_rate_unit_idr", None)
+    evidence_raw = getattr(extraction, "fx_rate_evidence", None)
+
+    if not direction:
+        if RATE_MIN < quoted < RATE_MAX:
+            direction = "idr_per_usd"
+        elif unit_raw is not None:
+            try:
+                unit_try = float(unit_raw)
+            except (TypeError, ValueError):
+                unit_try = 0.0
+            if unit_try > 0 and RATE_MIN < (unit_try / quoted) < RATE_MAX:
+                direction = "usd_per_idr"
+            else:
+                return None
+        else:
+            return None
+
+    if direction == "idr_per_usd":
+        unit = 1.0
+        idr_per_usd = quoted
+        decimals = 0
+        source = "ai_direct_quote"
+    elif direction == "usd_per_idr":
+        try:
+            unit = float(unit_raw if unit_raw is not None else 1.0)
+        except (TypeError, ValueError):
+            return None
+        if unit <= 0:
+            return None
+        idr_per_usd = unit / quoted
+        decimals = _decimals_for_quote(quoted, evidence_raw)
+        source = "ai_rate_table"
+    else:
+        return None
+
+    if not (RATE_MIN < idr_per_usd < RATE_MAX):
+        return None
+
+    resolved_page = int(page if page is not None else (getattr(extraction, "fx_rate_page", 0) or 0))
+    evidence = (evidence_raw.strip() if isinstance(evidence_raw, str) and evidence_raw.strip()
+                else f"AI extracted {quoted} ({direction}, unit={unit:g})")
+    return FxRate(
+        idr_per_usd=idr_per_usd,
+        source=source,
+        page=resolved_page,
+        evidence=evidence,
+        decimals=decimals,
+        quoted_value=quoted,
+    )
+
+
 def fx_for_filing(pdf_path: str, period_end: Optional[str],
-                  path: Path = REFERENCE_RATES) -> tuple:
+                  path: Path = REFERENCE_RATES, *, extraction=None) -> tuple:
     """(rate, note) for a dollar filing: its own disclosed rate when it states one, else
     Bank Indonesia's for the period end. None when neither exists. A rate merely derived
     from a Rp/US$ pair is not "stated" and gives way to BI's when BI's is known.
 
-    A disclosed rate quoted too coarsely to be exact (MEDC: "0,000060" dollars per
-    Rupiah, two significant figures, about 0.8%) is replaced by BI's rate only when
-    BI's lies inside the quote's own rounding: then both say the same thing and BI's
-    says it precisely. Outside it, the filing's figure stands.
+    When `extraction` carries AI-extracted FX fields (`fx_from_extraction`) or marks
+    `_fx_rate_asked`, the AI reading governs; if the AI found no disclosed rate, BI's
+    middle rate is used directly without falling back to regex pair extraction.
     """
-    disclosed = extract_fx_rate(pdf_path)
     reference = reference_fx_rate(period_end, path)
+    if extraction is not None:
+        ai_fx = fx_from_extraction(extraction)
+        if ai_fx is not None:
+            return ai_fx, None
+        if getattr(extraction, "_fx_rate_asked", False):
+            if reference is None:
+                return None, None
+            return reference, ("the filing discloses no exchange rate; converted at Bank "
+                               f"Indonesia's middle rate {reference.idr_per_usd:,.2f} "
+                               f"({reference.evidence})")
+
+    disclosed = extract_fx_rate(pdf_path)
     if disclosed is None:
         if reference is None:
             return None, None
@@ -265,24 +356,6 @@ def fx_for_filing(pdf_path: str, period_end: Optional[str],
                            f"{disclosed.evidence!r}) is not a period-end rate and was "
                            f"ignored; converted at Bank Indonesia's middle rate "
                            f"{reference.idr_per_usd:,.2f} ({reference.evidence})")
-    if (reference is not None and disclosed.source == "disclosed_rate_table"
-            and disclosed.rounding_error > 1e-3):
-        half = 0.5 * 10 ** -disclosed.decimals
-        unit = disclosed.idr_per_usd * disclosed.quoted_value
-        low = unit / (disclosed.quoted_value + half)
-        high = unit / (disclosed.quoted_value - half)
-        if low <= reference.idr_per_usd <= high:
-            sharpened = FxRate(idr_per_usd=reference.idr_per_usd,
-                               source="bi_middle_rate_within_filing_rounding",
-                               page=disclosed.page,
-                               evidence=f"{reference.evidence}; filing p{disclosed.page} "
-                                        f"quotes {disclosed.evidence!r} = "
-                                        f"{low:,.0f}-{high:,.0f}",
-                               decimals=2, quoted_value=reference.idr_per_usd)
-            return sharpened, (f"filing quotes its rate to {disclosed.decimals} decimals "
-                               f"({disclosed.idr_per_usd:,.2f}, range {low:,.0f}-"
-                               f"{high:,.0f}); Bank Indonesia's {reference.idr_per_usd:,.2f} "
-                               f"lies inside it and is used")
     return disclosed, None
 
 
@@ -385,6 +458,20 @@ _HEADER_STATEMENT = re.compile(
 # THOUSANDS. So a header must name a currency; that is the part of the sentence that
 # makes it a statement of units.
 _HEADER_CURRENCY = re.compile(r"rupiah|dolar|dollar|US\s?\$|AS\s?\$|\bIDR\b|\bUSD\b", re.I)
+_USD_CURRENCY = re.compile(r"dolar|dollar|US\s?\$|AS\s?\$|\bUSD\b", re.I)
+_IDR_CURRENCY = re.compile(r"rupiah|\bIDR\b|\bRp\b", re.I)
+
+
+def detect_currency(document_text: str) -> Optional[str]:
+    """Read the reporting currency from the statement header, or None if absent/ambiguous."""
+    for header in _HEADER_STATEMENT.findall(document_text or ""):
+        is_usd = bool(_USD_CURRENCY.search(header))
+        is_idr = bool(_IDR_CURRENCY.search(header))
+        if is_usd and not is_idr:
+            return "USD"
+        if is_idr and not is_usd:
+            return "IDR"
+    return None
 
 
 def scale_headers(document_text: str) -> list:
@@ -498,6 +585,8 @@ def to_idr(extraction, fx: Optional[FxRate] = None, pdf_path: Optional[str] = No
 
     if currency == "USD":
         if fx is None:
+            fx = fx_from_extraction(extraction)
+        if fx is None and not getattr(extraction, "_fx_rate_asked", False):
             if pdf_path is None:
                 raise ValueError("Statement is in USD but no fx rate and no pdf_path given")
             fx = extract_fx_rate(pdf_path)

@@ -406,14 +406,15 @@ def test_two_cash_components_that_are_one_rows_two_periods_become_the_current_fi
 
 
 def test_a_nil_statement_answer_does_not_beat_note_components():
-    """TRIN Q2 2022: 0 from the balance sheet, four note lenders summing to the printed
-    590.740.287 (reported in parentheses, so negative)."""
+    """TRIN Q2 2022: 0 from the balance sheet; the note's two BANK lenders (Maybank,
+    Panin, in parentheses so negative) sum to 442.974.914. Clipan and Sahabat are not
+    banks and stay out."""
     from extract import derive_fields
     e = FinancialStatementExtraction()
     e.utang_bank_jangka_pendek, e.utang_bank_bagian_lancar = 0, 0
-    e.utang_bank_bagian_lancar_components = [-7042862, -140722511, -1920640, -441054274]
+    e.utang_bank_bagian_lancar_components = [-1920640, -441054274]
     derive_fields(e)
-    assert e.utang_bank_bagian_lancar == 590740287 and e.utang_bank == 590740287
+    assert e.utang_bank_bagian_lancar == 442974914 and e.utang_bank == 442974914
 
 
 # --- digits the page printed apart ---------------------------------------------------

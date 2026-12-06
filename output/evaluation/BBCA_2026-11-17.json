@@ -1,0 +1,3855 @@
+{
+ "ticker": "BBCA",
+ "date": "2026-11-17",
+ "has_labels": false,
+ "filings": [
+  {
+   "period": "Q1 2022",
+   "file": "Q1_2022_BBCA.pdf",
+   "status": "ok",
+   "issues": "temporary_syirkah_funds",
+   "notes": "total_aset_lancar, utang_bank, pendapatan: tidak berlaku untuk bank",
+   "error": "",
+   "pages_selected": "2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 73",
+   "pdf_found": true
+  },
+  {
+   "period": "Q1 2023",
+   "file": "Q1_2023_BBCA.pdf",
+   "status": "ok",
+   "issues": "temporary_syirkah_funds",
+   "notes": "total_aset_lancar, utang_bank, pendapatan: tidak berlaku untuk bank",
+   "error": "",
+   "pages_selected": "4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 119",
+   "pdf_found": true
+  },
+  {
+   "period": "Q1 2025",
+   "file": "Q1_2025_BBCA.pdf",
+   "status": "ok",
+   "issues": "temporary_syirkah_funds",
+   "notes": "total_aset_lancar, utang_bank, pendapatan: tidak berlaku untuk bank",
+   "error": "",
+   "pages_selected": "4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 128",
+   "pdf_found": true
+  },
+  {
+   "period": "Q1 2026",
+   "file": "Q1_2026_BBCA.pdf",
+   "status": "ok",
+   "issues": "temporary_syirkah_funds",
+   "notes": "total_aset_lancar, utang_bank, pendapatan: tidak berlaku untuk bank",
+   "error": "",
+   "pages_selected": "4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 107",
+   "pdf_found": true
+  },
+  {
+   "period": "Q2 2022",
+   "file": "Q2_2022_BBCA.pdf",
+   "status": "ok",
+   "issues": "temporary_syirkah_funds",
+   "notes": "total_aset_lancar, utang_bank, pendapatan: tidak berlaku untuk bank",
+   "error": "",
+   "pages_selected": "2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 73",
+   "pdf_found": true
+  },
+  {
+   "period": "Q2 2023",
+   "file": "Q2_2023_BBCA.pdf",
+   "status": "ok",
+   "issues": "temporary_syirkah_funds",
+   "notes": "total_aset_lancar, utang_bank, pendapatan: tidak berlaku untuk bank",
+   "error": "",
+   "pages_selected": "4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 119",
+   "pdf_found": true
+  },
+  {
+   "period": "Q2 2024",
+   "file": "Q2_2024_BBCA.pdf",
+   "status": "ok",
+   "issues": "temporary_syirkah_funds",
+   "notes": "total_aset_lancar, utang_bank, pendapatan: tidak berlaku untuk bank",
+   "error": "",
+   "pages_selected": "4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 125",
+   "pdf_found": true
+  },
+  {
+   "period": "Q2 2025",
+   "file": "Q2_2025_BBCA.pdf",
+   "status": "ok",
+   "issues": "temporary_syirkah_funds",
+   "notes": "total_aset_lancar, utang_bank, pendapatan: tidak berlaku untuk bank",
+   "error": "",
+   "pages_selected": "4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 127",
+   "pdf_found": true
+  },
+  {
+   "period": "Q2 2026",
+   "file": "Q2_2026_BBCA.pdf",
+   "status": "ok",
+   "issues": "temporary_syirkah_funds",
+   "notes": "total_aset_lancar, utang_bank, pendapatan: tidak berlaku untuk bank",
+   "error": "",
+   "pages_selected": "4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 102",
+   "pdf_found": true
+  },
+  {
+   "period": "Q3 2022",
+   "file": "Q3_2022_BBCA.pdf",
+   "status": "ok",
+   "issues": "temporary_syirkah_funds",
+   "notes": "total_aset_lancar, utang_bank, pendapatan: tidak berlaku untuk bank",
+   "error": "",
+   "pages_selected": "2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 73",
+   "pdf_found": true
+  },
+  {
+   "period": "Q3 2023",
+   "file": "Q3_2023_BBCA.pdf",
+   "status": "ok",
+   "issues": "temporary_syirkah_funds",
+   "notes": "total_aset_lancar, utang_bank, pendapatan: tidak berlaku untuk bank",
+   "error": "",
+   "pages_selected": "4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 120",
+   "pdf_found": true
+  },
+  {
+   "period": "Q3 2024",
+   "file": "Q3_2024_BBCA.pdf",
+   "status": "ok",
+   "issues": "temporary_syirkah_funds",
+   "notes": "total_aset_lancar, utang_bank, pendapatan: tidak berlaku untuk bank",
+   "error": "",
+   "pages_selected": "4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 124",
+   "pdf_found": true
+  },
+  {
+   "period": "Q3 2025",
+   "file": "Q3_2025_BBCA.pdf",
+   "status": "ok",
+   "issues": "temporary_syirkah_funds",
+   "notes": "total_aset_lancar, utang_bank, pendapatan: tidak berlaku untuk bank",
+   "error": "",
+   "pages_selected": "4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 128",
+   "pdf_found": true
+  },
+  {
+   "period": "Q3 2026",
+   "file": "Q3_2026_BBCA.pdf",
+   "status": "ok",
+   "issues": "temporary_syirkah_funds",
+   "notes": "total_aset_lancar, utang_bank, pendapatan: tidak berlaku untuk bank",
+   "error": "",
+   "pages_selected": "4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 102",
+   "pdf_found": true
+  },
+  {
+   "period": "Q4 2022",
+   "file": "Q4_2022_BBCA.pdf",
+   "status": "ok",
+   "issues": "temporary_syirkah_funds",
+   "notes": "total_aset_lancar, utang_bank, pendapatan: tidak berlaku untuk bank",
+   "error": "",
+   "pages_selected": "3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 109",
+   "pdf_found": true
+  },
+  {
+   "period": "Q4 2023",
+   "file": "Q4_2023_BBCA.pdf",
+   "status": "ok",
+   "issues": "temporary_syirkah_funds",
+   "notes": "total_aset_lancar, utang_bank, pendapatan: tidak berlaku untuk bank",
+   "error": "",
+   "pages_selected": "3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 108",
+   "pdf_found": true
+  },
+  {
+   "period": "Q4 2024",
+   "file": "Q4_2024_BBCA.pdf",
+   "status": "ok",
+   "issues": "temporary_syirkah_funds",
+   "notes": "total_aset_lancar, utang_bank, pendapatan: tidak berlaku untuk bank",
+   "error": "",
+   "pages_selected": "3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 109",
+   "pdf_found": true
+  },
+  {
+   "period": "Q4 2025",
+   "file": "Q4_2025_BBCA.pdf",
+   "status": "ok",
+   "issues": "temporary_syirkah_funds",
+   "notes": "total_aset_lancar, utang_bank, pendapatan: tidak berlaku untuk bank",
+   "error": "",
+   "pages_selected": "7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 87",
+   "pdf_found": true
+  }
+ ],
+ "cells": [
+  {
+   "period": "Q1 2022",
+   "field": "aset",
+   "pred": 1259435392000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 4,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH ASET 1 .259.435.392 1 .228.344.680"
+    },
+    {
+     "page": 5,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "DAN EKUITAS 1 .259.435.392 1 .228.344.680"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2022",
+   "field": "total_aset_lancar",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2022",
+   "field": "kas",
+   "pred": 17071566000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 4,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 41,44 1 7.071.566 2 3.615.635"
+    },
+    {
+     "page": 11,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 4 1 7.071.566 14.348.047"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2022",
+   "field": "liabilitas",
+   "pred": 1058917549000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS 1.058.917.549 1 .019.773.758"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2022",
+   "field": "utang_bank",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2022",
+   "field": "ekuitas",
+   "pred": 194689318000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "pemilik entitas induk 194.689.318 2 02.712.762"
+    },
+    {
+     "page": 8,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "Saldo per 31 Maret 2022 1 .540.938 5.548.977 9 .521.504 3 79.888 4 .845.078 2.826.792 170.024.756 1.385 194.689.318 1 38.794 194.828.112"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2022",
+   "field": "laba_bersih",
+   "pred": 8064433000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Pemilik entitas induk 8 .064.433 7 .039.710"
+    },
+    {
+     "page": 8,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Laba periode berjalan - - - - - - 8.064.433 - 8.064.433 3 .315 8.067.748"
+    },
+    {
+     "page": 8,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "periode berjalan - - - 2.228 (1.297.099) - 8.064.433 - 6.769.562 2 .622 6.772.184"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2022",
+   "field": "pendapatan",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2022",
+   "field": "kas_dari_aktivitas_operasi",
+   "pred": -19257380000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "aktivitas operasi ( 19.257.380) ( 10.432.954)"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2022",
+   "field": "total_share",
+   "pred": 123275050000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "Modal ditempatkan dan disetor penuh: 123.275.050.000"
+    },
+    {
+     "page": 73,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "dan disetor penuh) 123.275.050.000 1.540.938 1 23.275.050.000 1 .540.938"
+    },
+    {
+     "page": 73,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "1 23.275.050.000 1.540.938 100,00"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2023",
+   "field": "aset",
+   "pred": 1321722691000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH ASET 1 .321.722.691 1.314.731.674 TOTAL ASSETS"
+    },
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "TEMPORER DAN EKUITAS 1 .321.722.691 1.314.731.674 EQUITY"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2023",
+   "field": "total_aset_lancar",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2023",
+   "field": "kas",
+   "pred": 19537906000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 4,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 40,43 1 9.537.906 21.359.509 Cash"
+    },
+    {
+     "page": 13,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 4 19.537.906 17.071.566 Cash"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2023",
+   "field": "liabilitas",
+   "pred": 1103911254000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 6,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS 1 .103.911.254 1.087.109.644 TOTAL LIABILITIES"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2023",
+   "field": "utang_bank",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2023",
+   "field": "ekuitas",
+   "pred": 211261029000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "pemilik entitas induk 211.261.029 221.018.606 holders of parent entity"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "Saldo per 31 Maret 2023 1 .540.938 5 .548.977 1 0.713.088 4 02.875 1 .521.882 3 .234.149 1 88.297.735 1 .385 2 11.261.029 1 66.609 2 11.427.638 Balance, 31 March 2023"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2023",
+   "field": "laba_bersih",
+   "pred": 11529784000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 9,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Pemilik entitas induk 1 1.529.784 8 .064.433 Equity holders of parent entity"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Laba periode berjalan - - - - - - 11.529.784 - 11.529.784 3 .116 11.532.900 Net income for the period"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "periode berjalan - - - (27.493) (303.110) - 11.529.784 - 11.199.181 3 .560 11.202.741 income for the period"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2023",
+   "field": "pendapatan",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2023",
+   "field": "kas_dari_aktivitas_operasi",
+   "pred": 25256970000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 12,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "(digunakan untuk) aktivitas operasi 2 5.256.970 (19.257.380) operating activities"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2023",
+   "field": "total_share",
+   "pred": 123275050000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "penuh: 123.275.050.000 Issued and fully paid-up capital:"
+    },
+    {
+     "page": 7,
+     "reading": "COUNT",
+     "first_on_line": false,
+     "line": "lembar saham 1c,25 1 .540.938 1.540.938 123,275,050,000 shares"
+    },
+    {
+     "page": 119,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "dan disetor penuh) 123,275,050,000 1,540,938 123,275,050,000 1,540,938 and fully paid)"
+    },
+    {
+     "page": 119,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "123,275,050,000 1,540,938 100.00"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2025",
+   "field": "aset",
+   "pred": 1533763445000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH ASET 1.533.763.445 1.449.301.328 TOTAL ASSETS"
+    },
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "DAN EKUITAS 1.533.763.445 1.449.301.328 AND EQUITY"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2025",
+   "field": "total_aset_lancar",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2025",
+   "field": "kas",
+   "pred": 28032494000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 4,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 40,43 28.032.494 29.315.878 Cash"
+    },
+    {
+     "page": 13,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 4 28.032.494 19.810.095 Cash"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2025",
+   "field": "liabilitas",
+   "pred": 1278027110000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 6,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS 1.278.027.110 1.177.403.108 TOTAL LIABILITIES"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2025",
+   "field": "utang_bank",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2025",
+   "field": "ekuitas",
+   "pred": 246325028000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "pemilik entitas induk 246.325.028 262.640.621 holders of parent entity"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2025",
+   "field": "laba_bersih",
+   "pred": 14146131000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 9,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Pemilik entitas induk 14.146.131 12.879.486 Equity holders of parent entity"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "berjalan - - - - - - - 14.146.131 - 14.146.131 859 14.146.990 for the period"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "berjalan - - - - 10.294 356.894 - 14.146.131 (1.385) 14.511.934 1.015 14.512.949 for the period"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2025",
+   "field": "pendapatan",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2025",
+   "field": "kas_dari_aktivitas_operasi",
+   "pred": 35183351000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 12,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "(digunakan untuk) aktivitas operasi 35.183.351 29.921.610 operating activities"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2025",
+   "field": "total_share",
+   "pred": 123273875300,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 128,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "123.273.875.300 1.540.924 100,00"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2026",
+   "field": "aset",
+   "pred": 1640830566000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH ASET 1.640.830.566 1.586.828.536 TOTAL ASSETS"
+    },
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "DAN EKUITAS 1.640.830.566 1.586.828.536 AND EQUITY"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2026",
+   "field": "total_aset_lancar",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2026",
+   "field": "kas",
+   "pred": 23963776000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 4,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 42,49 23.963.776 25.305.031 Cash"
+    },
+    {
+     "page": 13,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 4 23.963.776 28.032.494 Cash"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2026",
+   "field": "liabilitas",
+   "pred": 1370360247000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 6,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS 1.370.360.247 1.294.508.286 TOTAL LIABILITIES"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2026",
+   "field": "utang_bank",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2026",
+   "field": "ekuitas",
+   "pred": 259132407000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "pemilik entitas induk 259.132.407 281.466.478 holders of parent entity"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "31 Maret 2026 1.540.938 5.492.318 (3.256.668) 11.378.973 - 642.926 4.268.903 239.075.956 (10.939) 259.132.407 226.386 259.358.79331 March 2026"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2026",
+   "field": "laba_bersih",
+   "pred": 14684123000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 9,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Pemilik entitas induk 14.684.123 14.146.131 Equity holders of parent entity"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "berjalan - - - - - - - 14.684.123 - 14.684.123 5.676 14.689.799 for the period"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "berjalan - - - - - (1.465.947) - 14.684.123 80.131 13.298.307 5.309 13.303.616 for the period"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2026",
+   "field": "pendapatan",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2026",
+   "field": "kas_dari_aktivitas_operasi",
+   "pred": 47920728000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 12,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "(digunakan untuk) aktivitas operasi 47.920.728 35.183.351 operating activities"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q1 2026",
+   "field": "total_share",
+   "pred": 122876240600,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 107,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "122.876.240.600 1.532.953 99,68"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q1_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2022",
+   "field": "aset",
+   "pred": 1264467919000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 4,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH ASET 1 .264.467.919 1 .228.344.680"
+    },
+    {
+     "page": 5,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "DAN EKUITAS 1 .264.467.919 1 .228.344.680"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2022",
+   "field": "total_aset_lancar",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2022",
+   "field": "kas",
+   "pred": 15527363000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 4,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 41,44 1 5.527.363 2 3.615.635"
+    },
+    {
+     "page": 11,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 4 1 5.527.363 15.425.030"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2022",
+   "field": "liabilitas",
+   "pred": 1055751265000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS 1.055.751.265 1 .019.773.758"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2022",
+   "field": "utang_bank",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2022",
+   "field": "ekuitas",
+   "pred": 202986810000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "pemilik entitas induk 202.986.810 2 02.712.762"
+    },
+    {
+     "page": 8,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "Saldo per 30 Juni 2022 1 .540.938 5.548.977 9.517.664 3 99.708 3 .137.712 2.826.792 180.013.634 1.385 202.986.810 1 41.783 203.128.593"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2022",
+   "field": "laba_bersih",
+   "pred": 18049471000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Pemilik entitas induk 1 8.049.471 1 4.455.865"
+    },
+    {
+     "page": 8,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Laba periode berjalan - - - - - - 18.049.471 - 18.049.471 6 .938 18.056.409"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2022",
+   "field": "pendapatan",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2022",
+   "field": "kas_dari_aktivitas_operasi",
+   "pred": 74094395000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "aktivitas operasi 7 4.094.395 8 1.127.774"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2022",
+   "field": "total_share",
+   "pred": 123275050000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "Modal ditempatkan dan disetor penuh: 123.275.050.000"
+    },
+    {
+     "page": 73,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "dan disetor penuh) 123.275.050.000 1.540.938 1 23.275.050.000 1 .540.938"
+    },
+    {
+     "page": 73,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "1 23.275.050.000 1.540.938 100,00"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2023",
+   "field": "aset",
+   "pred": 1356757402000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH ASET 1 .356.757.402 1.314.731.674 TOTAL ASSETS"
+    },
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "TEMPORER DAN EKUITAS 1 .356.757.402 1.314.731.674 EQUITY"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2023",
+   "field": "total_aset_lancar",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2023",
+   "field": "kas",
+   "pred": 18463789000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 4,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 40,43 1 8.463.789 21.359.509 Cash"
+    },
+    {
+     "page": 13,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 4 18.463.789 15.527.363 Cash"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2023",
+   "field": "liabilitas",
+   "pred": 1125020017000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 6,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS 1 .125.020.017 1.087.109.644 TOTAL LIABILITIES"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2023",
+   "field": "utang_bank",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2023",
+   "field": "ekuitas",
+   "pred": 224598612000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "pemilik entitas induk 224.598.612 221.018.606 holders of parent entity"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "Saldo per 30 Juni 2023 1 .540.938 5 .548.977 1 0.712.344 4 04.165 2 .197.753 3 .234.149 2 00.958.901 1 .385 2 24.598.612 1 72.645 2 24.771.257 Balance, 30 June 2023"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2023",
+   "field": "laba_bersih",
+   "pred": 24190206000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 9,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Pemilik entitas induk 2 4.190.206 18.049.471 Equity holders of parent entity"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Laba periode berjalan - - - - - - 24.190.206 - 24.190.206 9 .817 24.200.023 Net income for the period"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2023",
+   "field": "pendapatan",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2023",
+   "field": "kas_dari_aktivitas_operasi",
+   "pred": 49513360000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 12,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "(digunakan untuk) aktivitas operasi 4 9.513.360 74.094.395 operating activities"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2023",
+   "field": "total_share",
+   "pred": 123275050000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "penuh: 123.275.050.000 Issued and fully paid-up capital:"
+    },
+    {
+     "page": 7,
+     "reading": "COUNT",
+     "first_on_line": false,
+     "line": "lembar saham 1c,25 1 .540.938 1.540.938 123,275,050,000 shares"
+    },
+    {
+     "page": 119,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "dan disetor penuh) 123.275.050.000 1.540.938 123.275.050.000 1.540.938 and fully paid)"
+    },
+    {
+     "page": 119,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "123.275.050.000 1.540.938 100,00"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2024",
+   "field": "aset",
+   "pred": 1425417230000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH ASET 1.425.417.230 1.408.107.010 TOTAL ASSETS"
+    },
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "DAN EKUITAS 1.425.417.230 1.408.107.010 AND EQUITY"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2024",
+   "field": "total_aset_lancar",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2024",
+   "field": "kas",
+   "pred": 16820177000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 4,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 40,43 16.820.177 21.701.514 Cash"
+    },
+    {
+     "page": 13,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 4 16.820.177 18.463.789 Cash"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2024",
+   "field": "liabilitas",
+   "pred": 1176303894000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 6,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS 1.176.303.894 1.157.675.545 TOTAL LIABILITIES"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2024",
+   "field": "utang_bank",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2024",
+   "field": "ekuitas",
+   "pred": 240679250000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "pemilik entitas induk 240.679.250 242.356.256 holders of parent entity"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "30 Juni 2024 1.540.938 5.548.977 10.936.462 464.527 398.486 3.720.540 218.067.935 1.385 240.679.250 181.810 240.861.060 30 June 2024"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2024",
+   "field": "laba_bersih",
+   "pred": 26876184000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 9,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Pemilik entitas induk 26.876.184 24.190.206 Equity holders of parent entity"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "berjalan - - - - - - 26.876.184 - 26.876.184 1.315 26.877.499 for the period"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "berjalan - - - 42.025 (550.141) - 26.876.184 - 26.368.068 473 26.368.541 for the period"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2024",
+   "field": "pendapatan",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2024",
+   "field": "kas_dari_aktivitas_operasi",
+   "pred": 46837017000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 12,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "(digunakan untuk) aktivitas operasi 46.837.017 49.513.360 operating activities"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2024",
+   "field": "total_share",
+   "pred": 123275050000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "penuh: 123.275.050.000 Issued and fully paid-up capital:///"
+    },
+    {
+     "page": 7,
+     "reading": "COUNT",
+     "first_on_line": false,
+     "line": "lembar saham 1c,25 1.540.938 1.540.938 123,275,050,000 shares//////"
+    },
+    {
+     "page": 125,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "disetor penuh) 123.275.050.000 1.540.938 123.275.050.000 1.540.938 and fully paid)"
+    },
+    {
+     "page": 125,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "123.275.050.000 1.540.938 100,00"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2025",
+   "field": "aset",
+   "pred": 1504118975000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH ASET 1.504.118.975 1.449.301.328 TOTAL ASSETS"
+    },
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "DAN EKUITAS 1.504.118.975 1.449.301.328 AND EQUITY"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2025",
+   "field": "total_aset_lancar",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2025",
+   "field": "kas",
+   "pred": 22174448000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 4,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 40,43 22.174.448 29.315.878 Cash"
+    },
+    {
+     "page": 13,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 4 22.174.448 16.820.177 Cash"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2025",
+   "field": "liabilitas",
+   "pred": 1233079977000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 6,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS 1.233.079.977 1.177.403.108 TOTAL LIABILITIES"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2025",
+   "field": "utang_bank",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2025",
+   "field": "ekuitas",
+   "pred": 261595538000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "pemilik entitas induk 261.595.538 262.640.621 holders of parent entity"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "i 2025 1.540.938 5.548.977 (249.992) 11.138.896 457.542 1.275.983 4.268.903 237.614.291 - 261.595.538 205.368 261.800.906 30 June"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2025",
+   "field": "laba_bersih",
+   "pred": 29016414000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 9,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Pemilik entitas induk 29.016.414 26.876.184 Equity holders of parent entity"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "- - - - - - - 29.016.414 - 29.016.414 6.555 29.022.969 for th"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "berjalan - - - - (247) 1.002.769 - 29.016.414 (1.385) 30.017.551 10.359 30.027.910 for the period"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2025",
+   "field": "pendapatan",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2025",
+   "field": "kas_dari_aktivitas_operasi",
+   "pred": 40923218000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 12,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "(digunakan untuk) aktivitas operasi 40.923.218 46.837.017 operating activities"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2025",
+   "field": "total_share",
+   "pred": 123246732500,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 127,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "123.246.732.500 1.540.584 99,98"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2026",
+   "field": "aset",
+   "pred": 1660579336000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH ASET 1.660.579.336 1.586.828.536 TOTAL ASSETS"
+    },
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "DAN EKUITAS 1.660.579.336 1.586.828.536 AND EQUITY"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2026",
+   "field": "total_aset_lancar",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2026",
+   "field": "kas",
+   "pred": 21065925000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 4,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 42,49 21.065.925 25.305.031 Cash"
+    },
+    {
+     "page": 13,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 4 21.065.925 22.174.448 Cash"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2026",
+   "field": "liabilitas",
+   "pred": 1379511881000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 6,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS 1.379.511.881 1.294.508.286 TOTAL LIABILITIES"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2026",
+   "field": "utang_bank",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2026",
+   "field": "ekuitas",
+   "pred": 270437543000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "pemilik entitas induk 270.437.543 281.466.478 holders of parent entity"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "30 Juni 2026 1.540.938 5.492.318 (3.461.527) 11.361.378 - (283.612) 4.268.903 251.487.039 32.106 270.437.543 230.203 270.667.746 30 June 2026"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2026",
+   "field": "laba_bersih",
+   "pred": 29534446000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 9,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Pemilik entitas induk 29.534.446 29.016.414 Equity holders of parent entity"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "berjalan - - - - - - - 29.534.446 - 29.534.446 11.175 29.545.621 for the period"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2026",
+   "field": "pendapatan",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2026",
+   "field": "kas_dari_aktivitas_operasi",
+   "pred": 32261974000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 12,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "perasi 32.261.974 40.923.218"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q2 2026",
+   "field": "total_share",
+   "pred": 122841751300,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 102,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "122.841.751.300 1.535.522 99,65"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q2_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2022",
+   "field": "aset",
+   "pred": 1288723136000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 4,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH ASET 1 .288.723.136 1 .228.344.680"
+    },
+    {
+     "page": 5,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "DAN EKUITAS 1 .288.723.136 1 .228.344.680"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2022",
+   "field": "total_aset_lancar",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2022",
+   "field": "kas",
+   "pred": 14532585000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 4,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 41,44 1 4.532.585 2 3.615.635"
+    },
+    {
+     "page": 11,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 4 1 4.532.585 15.009.930"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2022",
+   "field": "liabilitas",
+   "pred": 1071270200000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS 1.071.270.200 1 .019.773.758"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2022",
+   "field": "utang_bank",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2022",
+   "field": "ekuitas",
+   "pred": 211940343000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "pemilik entitas induk 211.940.343 2 02.712.762"
+    },
+    {
+     "page": 8,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "Saldo per 30 September 2022 1 .540.938 5.548.977 9.517.664 4 12.571 1 .173.290 2.826.792 190.918.726 1.385 211.940.343 1 50.013 212.090.356"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2022",
+   "field": "laba_bersih",
+   "pred": 28954563000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Pemilik entitas induk 2 8.954.563 2 3.198.662"
+    },
+    {
+     "page": 8,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Laba periode berjalan - - - - - - 28.954.563 - 2 8.954.563 1 5.377 28.969.940"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2022",
+   "field": "pendapatan",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2022",
+   "field": "kas_dari_aktivitas_operasi",
+   "pred": 17941627000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "aktivitas operasi 1 7.941.627 1 07.221.145"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2022",
+   "field": "total_share",
+   "pred": 123275050000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "Modal ditempatkan dan disetor penuh: 123.275.050.000"
+    },
+    {
+     "page": 73,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "dan disetor penuh) 123.275.050.000 1.540.938 1 23.275.050.000 1 .540.938"
+    },
+    {
+     "page": 73,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "1 23.275.050.000 1.540.938 100,00"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2023",
+   "field": "aset",
+   "pred": 1381449427000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH ASET 1.381.449.427 1.314.731.674 TOTAL ASSETS"
+    },
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "DAN EKUITAS 1.381.449.427 1.314.731.674 AND EQUITY"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2023",
+   "field": "total_aset_lancar",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2023",
+   "field": "kas",
+   "pred": 15037438000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 4,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 40,43 15.037.438 21.359.509 Cash"
+    },
+    {
+     "page": 13,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 4 15.037.438 14.532.585 Cash"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2023",
+   "field": "liabilitas",
+   "pred": 1138285697000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 6,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS 1.138.285.697 1.087.109.644 TOTAL LIABILITIES"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2023",
+   "field": "utang_bank",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2023",
+   "field": "ekuitas",
+   "pred": 235751007000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "pemilik entitas induk 235.751.007 221.018.606 holders of parent entity"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "2023 1.540.938 5.548.977 10.712.344 423.722 1.100.420 3.234.149 213.189.072 1.385 235.751.007 181.593 235.932.600 2023"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2023",
+   "field": "laba_bersih",
+   "pred": 36420377000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 9,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Pemilik entitas induk 36.420.377 28.954.563 Equity holders of parent entity"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "berjalan - - - - - - 36.420.377 - 36.420.377 19.742 36.440.119 for the period"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2023",
+   "field": "pendapatan",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2023",
+   "field": "kas_dari_aktivitas_operasi",
+   "pred": 45749034000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 12,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "(digunakan untuk) aktivitas operasi 45.749.034 17.941.627 operating activites"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2023",
+   "field": "total_share",
+   "pred": 123275050000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "penuh: 123.275.050.000 Issued and fully paid-up capital:///"
+    },
+    {
+     "page": 7,
+     "reading": "COUNT",
+     "first_on_line": false,
+     "line": "lembar saham 1c,25 1.540.938 1.540.938 123,275,050,000 shares//////"
+    },
+    {
+     "page": 120,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "disetor penuh) 123.275.050.000 1.540.938 123.275.050.000 1.540.938 and fully paid)"
+    },
+    {
+     "page": 120,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "123.275.050.000 1.540.938 100,00"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2024",
+   "field": "aset",
+   "pred": 1433701780000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH ASET 1.433.701.780 1.408.107.010 TOTAL ASSETS"
+    },
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "DAN EKUITAS 1.433.701.780 1.408.107.010 AND EQUITY"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2024",
+   "field": "total_aset_lancar",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2024",
+   "field": "kas",
+   "pred": 17798725000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 4,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 40,43 17.798.725 21.701.514 Cash"
+    },
+    {
+     "page": 13,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 4 17.798.725 15.037.438 Cash"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2024",
+   "field": "liabilitas",
+   "pred": 1169576381000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 6,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS 1.169.576.381 1.157.675.545 TOTAL LIABILITIES"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2024",
+   "field": "utang_bank",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2024",
+   "field": "ekuitas",
+   "pred": 255765346000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "pemilik entitas induk 255.765.346 242.356.256 holders of parent entity"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "2024 1.540.938 5.548.977 10.936.462 436.892 1.272.758 3.720.540 232.307.394 1.385 255.765.346 195.972 255.961.318 2024"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2024",
+   "field": "laba_bersih",
+   "pred": 41073863000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 9,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Pemilik entitas induk 41.073.863 36.420.377 Equity holders of parent entity"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "berjalan - - - - - - 41.073.863 - 41.073.863 14.026 41.087.889 for the period"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2024",
+   "field": "pendapatan",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2024",
+   "field": "kas_dari_aktivitas_operasi",
+   "pred": 74182993000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 12,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "(digunakan untuk) aktivitas operasi 74.182.993 45.749.034 operating activities"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2024",
+   "field": "total_share",
+   "pred": 123275050000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "penuh: 123.275.050.000 Issued and fully paid-up capital:///"
+    },
+    {
+     "page": 7,
+     "reading": "COUNT",
+     "first_on_line": false,
+     "line": "lembar saham 1c,25 1.540.938 1.540.938 123,275,050,000 shares//////"
+    },
+    {
+     "page": 124,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "disetor penuh) 123.275.050.000 1.540.938 123.275.050.000 1.540.938 and fully paid)"
+    },
+    {
+     "page": 124,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "123.275.050.000 1.540.938 100,00"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2025",
+   "field": "aset",
+   "pred": 1538501812000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH ASET 1.538.501.812 1.449.301.328 TOTAL ASSETS"
+    },
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "DAN EKUITAS 1.538.501.812 1.449.301.328 AND EQUITY"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2025",
+   "field": "total_aset_lancar",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2025",
+   "field": "kas",
+   "pred": 18427521000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 4,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 40,43 18.427.521 29.315.878 Cash"
+    },
+    {
+     "page": 13,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 4 18.427.521 17.798.725 Cash"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2025",
+   "field": "liabilitas",
+   "pred": 1251857118000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 6,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS 1.251.857.118 1.177.403.108 TOTAL LIABILITIES"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2025",
+   "field": "utang_bank",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2025",
+   "field": "ekuitas",
+   "pred": 276415660000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "pemilik entitas induk 276.415.660 262.640.621 holders of parent entity"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "2025 1.540.938 5.492.318 (249.992) 11.132.885 - 2.187.646 4.268.903 252.042.962 - 276.415.660 219.748 276.635.408 2025"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2025",
+   "field": "laba_bersih",
+   "pred": 43397415000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 9,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Pemilik entitas induk 43.397.415 41.073.863 Equity holders of parent entity"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "- - - - - - - 43.397.415 - 43.397.415 16.048 43.413.463 for th"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2025",
+   "field": "pendapatan",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2025",
+   "field": "kas_dari_aktivitas_operasi",
+   "pred": 65931980000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 12,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "(digunakan untuk) aktivitas operasi 65.931.980 74.182.993 operating activities"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2025",
+   "field": "total_share",
+   "pred": 123246732500,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 128,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "123.246.732.500 1.540.584 99,98"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2026",
+   "field": "aset",
+   "pred": 1641511008000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH ASET 1.641.511.008 1.586.828.536 TOTAL ASSETS"
+    },
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "DAN EKUITAS 1.641.511.008 1.586.828.536 AND EQUITY"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2026",
+   "field": "total_aset_lancar",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2026",
+   "field": "kas",
+   "pred": 19028152000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 4,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 42,49 19.028.152 25.305.031 Cash"
+    },
+    {
+     "page": 13,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 4 19.028.152 18.427.521 Cash"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2026",
+   "field": "liabilitas",
+   "pred": 1347068280000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 6,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS 1.347.068.280 1.294.508.286 TOTAL LIABILITIES"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2026",
+   "field": "utang_bank",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2026",
+   "field": "ekuitas",
+   "pred": 283419338000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "pemilik entitas induk 283.419.338 281.466.478 holders of parent entity"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "2026 1.540.938 5.492.318 (3.461.527) 11.358.643 - (82.287) 4.268.903 264.270.923 31.427 283.419.338 241.697 283.661.035 2026"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2026",
+   "field": "laba_bersih",
+   "pred": 45215827000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 9,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Pemilik entitas induk 45.215.827 43.397.415 Equity holders of parent entity"
+    },
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "berjalan - - - - - - - 45.215.827 - 45.215.827 22.885 45.238.712 for the period"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2026",
+   "field": "pendapatan",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2026",
+   "field": "kas_dari_aktivitas_operasi",
+   "pred": 40780546000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 12,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "(digunakan untuk) aktivitas operasi 40.780.546 65.931.980 operating activities"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q3 2026",
+   "field": "total_share",
+   "pred": 122841751300,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 102,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "122.841.751.300 1.535.522 99,65"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2026_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2022",
+   "field": "aset",
+   "pred": 1314731674000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH ASET 1.314.731.674 1.228.344.680"
+    },
+    {
+     "page": 8,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS, DANA SYIRKAH TEMPORER DAN EKUITAS 1.314.731.674 1.228.344.680"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2022",
+   "field": "total_aset_lancar",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2022",
+   "field": "kas",
+   "pred": 21359509000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 41,44 21.359.509 23.615.635"
+    },
+    {
+     "page": 14,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 4 21.359.509 23.615.635"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2022",
+   "field": "liabilitas",
+   "pred": 1087109644000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 8,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS 1.087.109.644 1.019.773.758"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2022",
+   "field": "utang_bank",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2022",
+   "field": "ekuitas",
+   "pred": 221018606000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 8,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "entitas induk 221.018.606 202.712.762"
+    },
+    {
+     "page": 11,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "Saldo per 31 Desember 2022 1.540.938 5.548.977 10.713.088 430.368 1.824.992 2.826.792 198.132.066 1.385 221.018.606 163.049 221.181.655"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2022",
+   "field": "laba_bersih",
+   "pred": 40735722000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Pemilik entitas induk 40.735.722 31.422.660"
+    },
+    {
+     "page": 11,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Laba tahun berjalan - - - - - - 40.735.722 - 40.735.722 19.850 40.755.572"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2022",
+   "field": "pendapatan",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2022",
+   "field": "kas_dari_aktivitas_operasi",
+   "pred": 33779263000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 13,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas bersih yang diperoleh dari (digunakan untuk) aktivitas operasi 33.779.263 126.186.318"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2022",
+   "field": "total_share",
+   "pred": 123275050000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 8,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "123.275.050.000 lembar saham 1c,26 1.540.938 1.540.938"
+    },
+    {
+     "page": 109,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "disetor penuh) 123.275.050.000 1.540.938 123.275.050.000 1.540.938"
+    },
+    {
+     "page": 109,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "123.275.050.000 1.540.938 100,00"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2022_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2023",
+   "field": "aset",
+   "pred": 1408107010000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 8,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH ASET 1.408.107.010 1.314.731.674"
+    },
+    {
+     "page": 9,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS, DANA SYIRKAH TEMPORER DAN EKUITAS 1.408.107.010 1.314.731.674"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2023",
+   "field": "total_aset_lancar",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2023",
+   "field": "kas",
+   "pred": 21701514000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 8,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 40,43 21.701.514 21.359.509"
+    },
+    {
+     "page": 15,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 4 21.701.514 21.359.509"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2023",
+   "field": "liabilitas",
+   "pred": 1157675545000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 9,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS 1.157.675.545 1.087.109.644"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2023",
+   "field": "utang_bank",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2023",
+   "field": "ekuitas",
+   "pred": 242356256000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 9,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "entitas induk 242.356.256 221.018.606"
+    },
+    {
+     "page": 12,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "Saldo per 31 Desember 2023 1.540.938 5.548.977 10.936.462 422.502 948.627 3.234.149 219.723.216 1.385 242.356.256 181.337 242.537.593"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2023",
+   "field": "laba_bersih",
+   "pred": 48639122000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 11,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Pemilik entitas induk 48.639.122 40.735.722"
+    },
+    {
+     "page": 12,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Laba tahun berjalan - - - - - - 48.639.122 - 48.639.122 18.973 48.658.095"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2023",
+   "field": "pendapatan",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2023",
+   "field": "kas_dari_aktivitas_operasi",
+   "pred": 58115466000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 14,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas bersih yang diperoleh dari (digunakan untuk) aktivitas operasi 58.115.466 33.779.263"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2023",
+   "field": "total_share",
+   "pred": 123275050000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 9,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "123.275.050.000 lembar saham 1c,25 1.540.938 1.540.938"
+    },
+    {
+     "page": 108,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "disetor penuh) 123.275.050.000 1.540.938 123.275.050.000 1.540.938"
+    },
+    {
+     "page": 108,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "123.275.050.000 1.540.939 100,00"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2023_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2024",
+   "field": "aset",
+   "pred": 1449301328000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 8,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH ASET 1.449.301.328 1.408.107.010"
+    },
+    {
+     "page": 9,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS, DANA SYIRKAH TEMPORER DAN EKUITAS 1.449.301.328 1.408.107.010"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2024",
+   "field": "total_aset_lancar",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2024",
+   "field": "kas",
+   "pred": 29315878000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 8,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 40,43 29.315.878 21.701.514"
+    },
+    {
+     "page": 15,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 4 29.315.878 21.701.514"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2024",
+   "field": "liabilitas",
+   "pred": 1177403108000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 9,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS 1.177.403.108 1.157.675.545"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2024",
+   "field": "utang_bank",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2024",
+   "field": "ekuitas",
+   "pred": 262640621000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 9,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "entitas induk 262.640.621 242.356.256"
+    },
+    {
+     "page": 12,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "Saldo per 31 Desember 2024 1.540.938 5.548.977 11.138.896 457.789 273.214 3.720.540 239.958.882 1.385 262.640.621 194.466 262.835.087"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2024",
+   "field": "laba_bersih",
+   "pred": 54836305000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 11,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Pemilik entitas induk 54.836.305 48.639.122"
+    },
+    {
+     "page": 12,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Laba tahun berjalan - - - - - - 54.836.305 - 54.836.305 14.969 54.851.274"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2024",
+   "field": "pendapatan",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2024",
+   "field": "kas_dari_aktivitas_operasi",
+   "pred": 53820229000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 14,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas bersih yang diperoleh dari (digunakan untuk) aktivitas operasi 53.820.229 58.063.775"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2024",
+   "field": "total_share",
+   "pred": 123275050000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 9,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "123.275.050.000 lembar saham 1c,25 1.540.938 1.540.938"
+    },
+    {
+     "page": 109,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "disetor penuh) 123.275.050.000 1.540.938 123.275.050.000 1.540.938"
+    },
+    {
+     "page": 109,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "123.275.050.000 1.540.938 100,00"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2024_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2025",
+   "field": "aset",
+   "pred": 1586828536000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH ASET 1.586.828.536 1.449.301.328"
+    },
+    {
+     "page": 8,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS, DANA SYIRKAH TEMPORER DAN EKUITAS 1.586.828.536 1.449.301.328"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2025",
+   "field": "total_aset_lancar",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2025",
+   "field": "kas",
+   "pred": 25305031000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 42,49 25.305.031 29.315.878"
+    },
+    {
+     "page": 14,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas 4 25.305.031 29.315.878"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2025",
+   "field": "liabilitas",
+   "pred": 1294508286000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 8,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "JUMLAH LIABILITAS 1.294.508.286 1.176.979.424"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2025",
+   "field": "utang_bank",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2025",
+   "field": "ekuitas",
+   "pred": 281466478000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 8,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "entitas induk 281.466.478 262.640.621"
+    },
+    {
+     "page": 11,
+     "reading": "IDR MILLIONS",
+     "first_on_line": false,
+     "line": "Saldo per 31 Desember 2025 1.540.938 5.492.318 (2.152.514) 11.378.973 - 2.108.873 4.268.903 258.920.057 (91.070) 281.466.478 221.077 281.687.555"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2025",
+   "field": "laba_bersih",
+   "pred": 57537287000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 10,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Pemilik entitas induk 57.537.287 54.836.305"
+    },
+    {
+     "page": 11,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Laba tahun berjalan - - - - - - - 57.537.287 - 57.537.287 25.806 57.563.093"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2025",
+   "field": "pendapatan",
+   "pred": null,
+   "label": null,
+   "status": "not_applicable",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2025",
+   "field": "kas_dari_aktivitas_operasi",
+   "pred": 77508785000000,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 13,
+     "reading": "IDR MILLIONS",
+     "first_on_line": true,
+     "line": "Kas bersih yang diperoleh dari (digunakan untuk) aktivitas operasi 77.508.785 53.820.229"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2025_BBCA.pdf"
+  },
+  {
+   "period": "Q4 2025",
+   "field": "total_share",
+   "pred": 123013033200,
+   "label": null,
+   "status": "no_label",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 87,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "123.013.033.200 1.537.663 99,79"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q4_2025_BBCA.pdf"
+  }
+ ]
+}

@@ -103,7 +103,10 @@ def _ticker(pdf: Optional[str]) -> str:
 
 
 _FIELD_NAMES = ("aset", "total_aset_lancar", "kas", "liabilitas", "utang_bank", "ekuitas",
-                "laba_bersih", "pendapatan", "kas_dari_aktivitas_operasi", "total_share")
+                "laba_bersih", "pendapatan", "kas_dari_aktivitas_operasi", "total_share",
+                "fx_rate")
+_FX_REQUIRED_KEYS = ("fx_rate_quoted", "fx_rate_unit_idr", "fx_rate_direction",
+                     "fx_rate_evidence")
 
 
 def requested_fields(user: str) -> list:
@@ -280,9 +283,14 @@ def check_answer(path: Path) -> list:
     meta = Path(path).with_name(Path(path).name.replace(".answer.json", ".meta.json"))
     if meta.exists():
         fields = json.loads(meta.read_text()).get("fields", [])
-        missing = [f for f in fields if f not in data and not any(
-            (k.startswith(f + "_") or k.endswith("_" + f)) and k not in _FIELD_NAMES
-            for k in data)]
+        missing = []
+        for f in fields:
+            if f == "fx_rate":
+                missing.extend(k for k in _FX_REQUIRED_KEYS if k not in data)
+            elif f not in data and not any(
+                    (k.startswith(f + "_") or k.endswith("_" + f)) and k not in _FIELD_NAMES
+                    for k in data):
+                missing.append(f)
         if missing:
             problems.append("requested key(s) absent (write null if not on the pages): "
                             + ", ".join(missing))

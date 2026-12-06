@@ -213,7 +213,13 @@ def evaluate(ticker: str, archive: Path, periods: set, variant: str = "") -> dic
                           if label is not None and (pred is None or abs(pred - label) >
                                                     TOLERANCE * max(abs(label), 1)) else [])
             status, hint = verdict(pred, label, pred_hits, label_hits, field)
-            if status not in ("correct", "no_label") and pdf.exists() and \
+            if pred is None and field in (row.get("not_applicable") or "").split():
+                # Banks: left empty on purpose (user, 2026-11-17). A label here would
+                # still be shown, so a workbook that does fill it is not hidden.
+                status, hint = ("not_applicable", "") if label is None else (
+                    "not_applicable_labelled", "field does not apply to this issuer, "
+                    "but the label workbook fills it")
+            if status not in ("correct", "no_label", "not_applicable") and pdf.exists() and \
                     len(texts) < len(everywhere()):
                 pred_hits = printed_at(whole, pred, fx, count)
                 if label is not None and status != "blank_no_label":
@@ -253,7 +259,7 @@ def markdown(result: dict) -> str:
     lines.append(f"- Terisi: {s['filled']}/{s['cells']} sel; status: {s['by_status']}")
     lines.append("")
     review = [c for c in result["cells"]
-              if c["status"] not in ("correct", "no_label")]
+              if c["status"] not in ("correct", "no_label", "not_applicable")]
     lines.append(f"## Perlu diputuskan ({len(review)})")
     lines.append("")
     if not review:
@@ -306,7 +312,8 @@ def main() -> int:
         stem.with_suffix(".json").write_text(json.dumps(result, indent=1, default=str))
         stem.with_suffix(".md").write_text(markdown(result))
         s = summary(result)
-        review = [c for c in result["cells"] if c["status"] not in ("correct", "no_label")]
+        review = [c for c in result["cells"]
+                  if c["status"] not in ("correct", "no_label", "not_applicable")]
         needs_review += len(review)
         accuracy = (f"{s['correct']}/{s['labelled']} vs GT ({s['accuracy']:.2%})"
                     if s["labelled"] else "no labels")

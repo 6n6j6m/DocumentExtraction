@@ -29,8 +29,9 @@ the main files for a comparison. Exchange files:
 ## Steps
 
 1. **Scope.** Ticker(s) and periods. Start small: `--only Q4_2025 ...` limits the run to
-   those periods (otherwise every filing missing from the CSV is asked - about 5
-   requests per filing). Say how many filings and requests before a large batch.
+   those periods (otherwise every filing missing from the CSV is asked - about 4-6
+   requests per filing, including an `fx_rate` text+image request for USD filings). Say
+   how many filings and requests before a large batch.
 
 2. **Round 1** (repo root, `source .venv/bin/activate`):
    ```bash

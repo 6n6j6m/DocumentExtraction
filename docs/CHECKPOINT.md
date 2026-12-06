@@ -11,7 +11,7 @@ sebuah angka belum pernah diukur, file ini bilang begitu.
 - Angka di file ini adalah snapshot. Sebelum dipakai untuk keputusan, cek ulang ke
   scorecard atau output yang disebut.
 
-Terakhir diperbarui: **2026-11-17**
+Terakhir diperbarui: **2026-11-29**
 
 ---
 
@@ -36,7 +36,11 @@ evaluasi yang mengukur kualitas, bukan mendemonstrasikannya*.
 | **Jangan mengarang angka.** Setiap klaim harus dari run nyata. Kalau belum diukur, tulis "belum diukur". | Permintaan user |
 | **Jangan mengakali batas API Google** (multi-akun atau multi-project). Kalau kuota habis, berhenti dan lanjutkan besok. | Permintaan user |
 | **`total_share` = jumlah saham BEREDAR** dari tabel pemegang saham, bukan dari header ekuitas atau modal ÷ nominal. | Keputusan user |
+| **`utang_bank` = utang yang pemberi pinjamannya BANK, titik.** Pembiayaan konsumen, perusahaan pembiayaan (Clipan, Sahabat), lembaga keuangan non-bank, mitra dagang/dana (TIS Petroleum, KCS1, Indies, Monclare) tidak dihitung, termasuk di dalam baris gabungan "Utang Bank dan Lembaga Keuangan Non-Bank" atau "Pinjaman" umum: pisahkan per pemberi dari catatan pinjaman. Menggantikan CP15. | Keputusan user 2026-12-06 (CP67), memperluas CP56 |
+| **`utang_bank` diputuskan dari makna, bukan kata.** Uang berbunga yang dipinjam dari bank. Baris umum "Pinjaman"/"Loans" dihitung bila memang pinjaman bank (mis. catatan menyebutnya "Utang bank"); substansi non-bank (pembiayaan konsumen, sewa, obligasi, pihak berelasi) tidak. | Keputusan user 2026-12-02 (CP62) |
+| **Konversi USD memakai kurs yang dicetak filing**; kurs tengah BI hanya bila filing tidak mencetak kurs. | Keputusan user 2026-12-02 (CP64) |
 | **Satuan `total_share` tidak dipengaruhi satuan di header** ("dalam ribuan Rupiah" hanya untuk angka Rupiah). Jumlah saham diambil apa adanya; label TRIN (mis. 4.352.457) benar. | Klarifikasi user 2026-11-01 |
+| **Unduhan IDX:** user sendiri ATAU Claude in Chrome di Chrome user (CP50), tidak pernah skrip di luar browser; tantangan bot/CAPTCHA diselesaikan user. | Permintaan user 2026-11-17 |
 | **Ekstraksi nilai oleh Claude, bukan Gemini** (sejak 2026-11-17): `.env` `LLM_PROVIDER=claude-code`, tanpa fallback; subagen `extraction-reader` menjawab, `extraction-evaluator` mengevaluasi + dreaming. | Permintaan eksplisit user 2026-11-17 |
 | **Auditor label tidak boleh model yang sama** dengan model yang dievaluasi (`GEMINI_MODEL`). | Skill `label-groundtruth` |
 
@@ -46,9 +50,12 @@ evaluasi yang mengukur kualitas, bukan mendemonstrasikannya*.
   di-commit; perubahan mencakup README, harness evaluasi, validasi utang, pencarian tabel
   saham, prompt ekstraksi, checkpoint, serta workbook ground truth yang sudah berubah
   sebelumnya. Jangan stage/commit; jangan ubah workbook tanpa persetujuan.
-- **Kurs USD (CP37):** `data/fx_rates_bi.csv` ada (Excel BI, 20 kuartal s.d. 2026-09-30);
-  ENRG/PGAS kini membaca kursnya sendiri; ESSA/APEX pakai kurs BI.
-- **Test terakhir:** suite penuh **274 passed** (2026-11-17, CP48). Sebelumnya 273 passed (CP46). Sebelumnya 267 passed (CP45). Sebelumnya 265 passed (2026-11-07, CP43). Sebelumnya 262 passed (CP42), 260 passed (CP41), 258 passed (CP40), 256 passed. Sebelumnya **229 passed** (2026-10-18). Sebelumnya 184 passed. Setelah menambah guard untuk
+- **Kurs USD (CP37, CP52):** `data/fx_rates_bi.csv` ada (Excel BI, 20 kuartal s.d. 2026-09-30). Sejak CP52 (2026-11-29), pembacaan kurs untuk filing USD ikut masuk grup `fx_rate` (1–2 halaman catatan mata uang asing dikirim sebagai **teks + gambar PNG** ke AI agent `extraction-reader`), sementara pembagian rasio, sanity band, penajaman pembulatan, dan fallback kurs tengah BI tetap di `src/normalize.py`.
+- **Run Antigravity (CP53/CP54):** 10 emiten dievaluasi; 104 sel ditandai = 97 konvensi
+  (70 kurs AADI/EMAS, 27 cakupan `utang_bank`), 6 kesalahan sisi ekstraksi, 1 usulan label
+  (RCCC Q2 2023 `total_share`). Penjawab menurut kolom `model`:
+  `claude-code:antigravity-gemini`; pembanding CSV Gemini lama. 15 emiten belum dijawab.
+- **Test terakhir:** suite penuh 285 passed, 1 warning (CP56, 2026-11-29). Sebelumnya subset terukur CP52 **116 passed** (`test_fx_agent`, `test_claudecode`, `test_usage`, `test_issuer_type`, `test_guards`, 2026-11-29; suite penuh belum dijalankan ulang sejak CP51 **277 passed**). Sebelumnya 274 passed (CP48). Sebelumnya 273 passed (CP46). Sebelumnya 267 passed (CP45). Sebelumnya 265 passed (2026-11-07, CP43). Sebelumnya 262 passed (CP42), 260 passed (CP41), 258 passed (CP40), 256 passed. Sebelumnya **229 passed** (2026-10-18). Sebelumnya 184 passed. Setelah menambah guard untuk
   menolak kombinasi API + ekstraktor agentic, `python -m pytest tests/test_agent.py -q`
   menghasilkan **24 passed**. Suite penuh belum dijalankan ulang.
 - **Audit generalisasi dari CSV eksternal:** 67 filing PURA/RCCC/TRIN/TRUK; 8 berstatus
@@ -1109,7 +1116,341 @@ Investigasi read-only: tanpa API call, tanpa perubahan kode/workbook. Bukti dari
   bukan ekstraksi; `run_eval.py` sekarang ikut provider `.env` (Claude) untuk run baru.
 - Baris lama di CSV arsip tetap hasil Gemini sampai di-refresh.
 
+### CP50: Unduhan IDX lewat Claude in Chrome -- uji BBCA 2022-2026 (2026-11-17)
+- Atas permintaan user, unduhan dilakukan Claude in Chrome di Chrome user sendiri.
+  Halaman `idx.co.id/id/perusahaan-tercatat/laporan-keuangan-dan-tahunan` terbuka tanpa
+  tantangan bot (yang diblok Cloudflare di CP34 adalah skrip di luar browser; tidak ada
+  yang diakali). Daftar lampiran diambil dari endpoint yang dipakai halaman itu sendiri,
+  dipanggil dari dalam halaman: `/primary/ListedCompany/GetFinancialReport?indexFrom=1&
+  pageSize=12&year=<Y>&reportType=rdf&EmitenType=s&periode=tw1|tw2|tw3|audit&
+  kodeEmiten=<T>&SortColumn=KodeEmiten&SortOrder=asc` -> `Results[0].Attachments`
+  (`File_Name`, `File_Size`, `File_Path`).
+- Pilihan file per periode: PDF emiten sendiri; BUKAN `FinancialStatement-*.pdf` (ringkasan
+  XBRL buatan IDX, ~0,1-0,3 MB, tanpa catatan), bukan AnnualReport/ukuran 0, versi
+  Indonesia bila ada Ind/Eng. Unduh = fetch + `<a download="<T>_<Y>_<periode>.pdf">` di
+  halaman yang sama -> `~/Downloads`, lalu dipindah ke `~/Downloads/idx`.
+- **BBCA:** 18 PDF (ukuran byte sama dengan `File_Size` IDX). Q1 2024 TIDAK ada di IDX
+  (0 hasil); Tahunan 2026 belum terbit. Dry run `pdf_to_excel.py --ticker BBCA --inbox
+  ~/Downloads/idx`: 18 `copy` dengan periode dari isi PDF (semua cocok dengan periode
+  IDX), 18 filing siap diekstraksi. Belum disalin, belum diekstraksi.
+- **Tertahan:** BBCA bank -- neraca bank tidak mengelompokkan aset lancar, "utang bank"
+  dan "pendapatan" bermakna lain. Definisi field untuk bank menunggu keputusan user.
+
+### CP51: BBCA 2022-Q3 2026 diekstraksi Claude; field bank tak berlaku; dana syirkah (2026-11-17)
+- **Keputusan user:** untuk bank, field yang tak berlaku DIKOSONGKAN. `src/issuer_type.py`:
+  bank = sektor Financials + nama berisi "Bank" (`data/issuers.json`; ADMF/PNLF bukan bank);
+  `NOT_APPLICABLE["bank"] = total_aset_lancar, utang_bank, pendapatan`. `extract._asked_fields`
+  tidak menanyakannya ke model (grup `bank_note` dilewati: 4 permintaan/filing, bukan 5);
+  `pdf_to_csv` mengosongkan, kolom baru `not_applicable`, status/fields_filled dihitung atas
+  field yang berlaku (7/7); workbook mewarnai abu-abu + komentar; `evaluate_output` memberi
+  status `not_applicable` (bukan "perlu diputuskan").
+- **Dana syirkah temporer:** neraca BBCA = liabilitas + dana syirkah temporer + ekuitas;
+  identitas dua suku gagal dan menahan aset/liabilitas/ekuitas di 18/18 filing (ronde 2:
+  semua `partial` 4/7). `validate.temporary_syirkah_explains_gap`: selisih = angka pertama
+  baris "Dana syirkah temporer" -> issue WARNING `temporary_syirkah_funds` tanpa field.
+  Evaluator memverifikasi di 18 filing: selisih = syirkah tercetak, tak ada yang meleset.
+- **Run:** 18 subagen `extraction-reader` (Sonnet), 72 permintaan, ~41-84k token subagen
+  per filing; ronde 2 tanpa permintaan baru. Hasil `bbca.csv`: **18/18 `ok` 7/7**;
+  `BBCA.xlsx` 18 periode, 0 sel kosong tak terjelaskan, harga diambil. Evaluasi
+  (`extraction-evaluator`): tidak ada GT; 126/126 angka tercetak sebagai angka pertama
+  (kolom berjalan); cek manual 6 filing (termasuk Q4 2024 & Q4 2025) 7/7 cocok.
+- **Terbuka:** (a) konvensi `kas` bank -- pembaca mengambil baris neraca "Kas" (uang
+  tunai), sedangkan "kas dan setara kas" arus kas jauh lebih besar (mis. Q4 2024 29,3 vs
+  85,5 triliun); belum diputuskan user, TIDAK ditulis ke memori. (b) bug
+  `_apply_current_table_guard`: subtotal beredar yang tercetak "100,00" (treasuri
+  dibulatkan 0,00) dikira total tabel -> kolom pembantu `saham_ditempatkan` Q1 2025 salah
+  (123.273.875.300, seharusnya 123.275.050.000); `total_share` yang diskor benar.
+- Memori: `fields/total_share.md` dipertajam (subtotal tanpa label tetap beredar walau
+  tercetak 100,00); digest e031b0b1c650 -> 46fe42cbc829; lint ok; record tercatat
+  (answer_model dikoreksi ke sonnet). Agen pembaca kini diminta membaca file permintaan
+  sampai habis (beberapa berhenti setelah halaman yang dibutuhkan; evaluator memastikan
+  tak ada jawaban yang bergantung pada bagian tak terbaca).
+- Tes: `tests/test_issuer_type.py` (3). Suite penuh **277 passed**.
+
+### CP52: Ekstraksi kurs USD lewat AI agent (teks + PNG) (2026-11-29, permintaan user)
+- **Perubahan:** pembacaan kurs pada filing USD kini dilakukan AI agent lewat grup pipeline
+  baru `fx_rate` (tidak menambah request untuk filing IDR).
+  - `src/schema.py`: tambah 4 field (`fx_rate_quoted`, `fx_rate_unit_idr`,
+    `fx_rate_direction`, `fx_rate_evidence`) di `FinancialStatementExtraction`,
+    `FIELD_TYPES`, dan `to_dict()`; didaftarkan di `NON_NUMERIC` (`src/confidence.py`) agar
+    grounding bilangan bulat tidak merusak kurs desimal.
+  - `src/page_select.py`: tambah `fx_rate_pages` di `PageSelection` dan
+    `find_fx_note_pages()` (3 tingkat: judul pengungkapan + baris kurs, baris kurs eksak,
+    halaman kebijakan BI tanpa tabel); hanya dipanggil di `select_statement_pages()` saat
+    `normalize.detect_currency()` mendeteksi USD (fallback OCR untuk halaman laporan utama
+    bila text layer tidak terbaca).
+  - `src/extract.py`: tambah grup `fx_rate` di `PIPELINE_GROUP_FIELDS` (bukan `GROUP_FIELDS`
+    agar kontrak `agenttools` tetap), prompt khusus `_focus_prompt(..., "fx_rate")`,
+    `extract_group_with_images_and_text()` (mengirim teks + gambar PNG bersama), guard
+    `merge_group` agar metadata Catatan 2 tidak menimpa `currency` laporan utama, perbaikan
+    `_coerce_numbers` untuk desimal awalan nol (`0,069`), dan fallback dinamis
+    `_maybe_extract_dynamic_fx()` bila USD baru diketahui setelah membaca laporan utama.
+  - `src/normalize.py` & `scripts/pdf_to_csv.py`: tambah `detect_currency()`,
+    `fx_from_extraction()`, dan parameter `extraction` pada `fx_for_filing()` (penajaman
+    kurs BI untuk kutipan kasar tetap berlaku; bila agent mengembalikan `null`, langsung
+    fallback ke kurs tengah BI tanpa regex pasangan Rp/US$). Prediksi cache lama tanpa
+    `_fx_rate_asked` tetap kompatibel lewat fallback regex lama.
+  - `src/claudecode.py` & skill `.claude/`: tambah `"fx_rate"` ke `_FIELD_NAMES`, validasi
+    4 kunci FX di `check_answer()`, dan perbarui catatan di `extraction-reader.md`,
+    `claude-extract/SKILL.md`, dan `pdf-to-excel/SKILL.md`.
+- **Verifikasi:**
+  - Pemilihan halaman kurs pada sampel `data/raw/`: `Q1_2022_ARCI.pdf` -> `[29]`,
+    `Q3_2025_EMAS.pdf` -> `[23]`, `Q1_2022_CPIN.pdf` -> `[]`, `Q1_2022_JPFA.pdf` -> `[]`.
+  - `tests/test_fx_agent.py` (7 tes baru) + `test_claudecode.py`, `test_usage.py`,
+    `test_issuer_type.py`, `test_guards.py`: **116 passed** (0 failed). Suite penuh dan
+    run end-to-end filing USD lewat Claude belum diukur.
+
+### CP53: Run ekstraksi lewat Antigravity -- 10 emiten dievaluasi (2026-11-29)
+- **Apa:** sesi di Antigravity menjawab permintaan pipeline di exchange dir terpisah
+  `output/antigravity_exchange/` (lewat `CLAUDE_EXCHANGE_DIR`; kode tidak menyebut
+  Antigravity). 412 folder filing dari 25 emiten; 1.683 file `.request.md`, 609
+  `.answer.json`. Memori dipakai (`memory_digest` 46fe42cbc829). Salinan aturan/skill untuk
+  agen lain: `AGENTS.md`, `.agents/skills/`, `.codex/agents/` (belum di-commit).
+- **Evaluasi** `output/evaluation/<T>_antigravity_2026-11-29.md` vs run 2026-11-27
+  (`<T>_2026-11-27.md`) pada GT yang sama:
+
+  | Emiten | Antigravity 11-29 | Run 11-27 |
+  |---|---|---|
+  | DSNG, LSIP, PTBA | 180/180 (100%) | 180/180 |
+  | JPFA | 139/140 (1 terlewat) | 140/140 |
+  | CPIN | 178/180 (2 salah) | 180/180 |
+  | TLDN | 166/170 (3 terlewat, 1 salah) | 170/170 |
+  | GTRA | 137/150 (13 terlewat) | 150/150 |
+  | RCCC | 115/129 (14 salah) | 129/129 |
+  | EMAS | 24/40 (16 salah) | 40/40 |
+  | AADI | 16/70 (54 salah) | 61/70 |
+
+- **Penyebab AADI/EMAS (terverifikasi pada sel aset):** angka USD yang dibaca sama dengan
+  run 11-27; yang berbeda kursnya. AADI Q1 2025: 96.671.032.172.000 / 5.827.769.000 =
+  **16.588** (= kurs tengah BI 2025-03-31 di `data/fx_rates_bi.csv`), sedangkan label dan run
+  11-27 = 16.666,67 (= 1/0,00006, kutipan filing). EMAS Q1 2026: **16.993** (kurs tengah BI
+  2026-03-31) vs label 16.949,15 (= 1/0,000059). Jadi run ini jatuh ke fallback kurs BI,
+  bukan kurs filing. Di exchange AADI/EMAS tidak ada permintaan grup `fx_rate` (yang
+  ditanyakan hanya grup laporan + `total_share`; dibuat 2026-11-29 00:44). Mengapa grup
+  `fx_rate` CP52 tidak terpicu (run lebih dulu dari perubahan CP52, atau deteksi USD gagal)
+  belum diperiksa.
+- **Belum dijawab:** 15 emiten (ADMR, AKRA, APEX, ARCI, ELSA, ENRG, ESSA, ITMG, MEDC, PGAS,
+  TAPG, TOTL, TRIN, TRUK, PURA sebagian) masih punya permintaan tanpa jawaban; belum
+  dievaluasi. Penyebab GTRA/TLDN terlewat dan RCCC/CPIN/JPFA salah belum diperiksa.
+- Tidak ada perubahan kode, label, atau memori di CP ini.
+
+### CP54: Keputusan sel bermasalah run Antigravity (2026-11-29)
+- **Ralat CP53:** (1) pembanding "run 11-27" adalah **evaluasi** 11-27 atas CSV Gemini
+  (`gemini-3.1/3.5-flash-lite`), bukan run Claude. (2) AADI/EMAS bukan kegagalan `fx_rate`:
+  `fx_source` = `bi_middle_rate_within_filing_rounding`, yaitu penajaman CP37 yang memang
+  menunggu keputusan user. 11 filing AADI/EMAS: 9 field uang identik dalam USD.
+- Tanpa perubahan kode, label, memori, atau rerun. Dasar: JSON evaluasi `*_antigravity_*`,
+  jawaban di `output/antigravity_exchange/`, teks PDF.
+
+  | Sel | Jumlah | Keputusan | Bukti |
+  |---|---|---|---|
+  | AADI, EMAS | 70 | konvensi kurs | rasio kurs saja |
+  | GTRA 13, RCCC 13, JPFA Q1 2025 `utang_bank` | 27 | **konvensi** | pembaca memasukkan pembiayaan konsumen/musyarakah/pembiayaan aset tetap (13 jawaban RCCC dan 15 GTRA dicek). `src/prompts.py` menyertakan finance company (CP15) tapi mengecualikan sewa; label hanya pinjaman bank (jangka pendek + bagian lancar) |
+  | CPIN Q3 2025 pendapatan, laba | 2 | pembaca salah kolom | tabel request benar: 50.604.542 / 49.718.726; dijawab yang kedua |
+  | RCCC Q2 2023 `total_share` | 1 | label salah (sudah tercatat menunggu di CORRECTIONS.md) | p27: Jumlah 750.000.000; 787.500.000 tidak ditemukan di teks 35 halaman |
+  | TLDN `total_share` | 3 | pemilihan halaman | Q4 2025 memilih p21 (akuisisi), tabel di p78; CSV Gemini lama memilih p78/p70, jadi berubah di atau sebelum HEAD -- run Claude berikutnya akan kena |
+  | TLDN Q4 2024 `utang_bank` | 1 | markdown + pembaca: jangka pendek 20.000.000 terlewat | sel label memuat "12,22 -" |
+
+- 100% pada CSV Gemini untuk GTRA/RCCC/JPFA berarti label mengecualikan pembiayaan itu;
+  bertentangan dengan teks prompt.
+
+### CP55: ARCI diekstraksi Claude (variant `claude`), 131/140 vs GT (2026-11-29)
+- User memperjelas: "lanjutkan evaluasi" = jalankan emiten sisanya seperti run Antigravity
+  (halaman dipilih kode, agent membaca, dibandingkan dengan GT, GT ikut dicek). ARCI uji
+  pertama. Output `arci_claude.csv`, `ARCI_claude.xlsx` (tanpa harga baru); CSV utama tidak
+  disentuh.
+- 14 subagen `extraction-reader` (Sonnet), 70 permintaan (termasuk `fx_rate` teks+PNG),
+  1.230.526 token subagen (~88k per filing); ronde 2 tanpa permintaan baru. Run end-to-end
+  filing USD pertama dengan grup `fx_rate`: 14/14 `fx_source` = `ai_rate_table`.
+- **Skor 131/140** (`output/evaluation/ARCI_claude_2026-11-29.md`); 12 filing `ok`, 2 `partial`.
+- **9 sel beda, semua `utang_bank`, konvensi pembiayaan konsumen** (butir 0h-b): di 14/14
+  periode label = (jangka pendek + baris "Utang bank" bagian lancar) x kurs. 7 sel: pembaca
+  menambah pembiayaan konsumen lewat `_components`; 2 sel (Q1 2023, Q2 2024): pembaca
+  menjumlah sendiri lalu ditahan. 5 filing lain "cocok" hanya karena pembaca tidak
+  menambahkannya -> **jawaban pembaca tidak konsisten**: `utang_bank_bagian_lancar_components`
+  ada di format respons tetapi tidak di daftar "THIS REQUEST ONLY".
+- Cek GT: 126 dari 131 sel cocok tercetak sebagai angka pertama di barisnya; 5 sisanya
+  `utang_bank` (jumlah dua baris). Tidak ditemukan indikasi label salah; tiap halaman tidak
+  dibuka manual.
+- Evaluator/dreaming tidak dijalankan; memori tidak diubah.
+
+### CP56: Keputusan user -- `utang_bank` bank saja (2026-11-29)
+- Pertanyaannya soal pembiayaan konsumen. Pengecualian musyarakah dan pembiayaan aset tetap
+  disimpulkan dari label GTRA/JPFA, bukan dari jawaban user. Baris gabungan bank/non-bank
+  (CP15) tetap dihitung. Teks `bank_note` (catatan atas baris gabungan, CP17) tidak diubah.
+- Diubah: `src/prompts.py` (bagian 6 + aturan audit), `src/validate.py` `_NON_BANK_ROW`,
+  komentar `src/schema.py`, `memory/extraction/fields/utang_bank.md` (digest a6d310e8eac8,
+  lint ok), 1 tes baru. `test_guards`, `test_mixed_pages`, `test_issuer_type`,
+  `test_claudecode`: **119 passed**.
+- Guard lama vs baru atas 141 filing berjawaban: perubahan hanya di ARCI, GTRA, RCCC.
+- Prompt berubah -> kunci request berubah: jawaban tersimpan (kecuali `fx_rate`) tidak
+  cocok lagi, termasuk jawaban Antigravity; ARCI perlu 56 dari 70 permintaan diulang.
+- Akibat untuk CP54: 27 sel "konvensi utang" kini terhitung kesalahan ekstraksi.
+- Uji nyata: ARCI Q3 2025 di-rerun (`--variant claude_bank`, 4 permintaan, 80.183 token):
+  10/10 vs GT (sebelumnya 9/10). 13 filing lain belum diukur. Suite penuh: 285 passed, 1 warning.
+
+### CP57: Laporan gabungan Antigravity dipindah ke proyek (2026-11-30)
+- `output/evaluation/evaluasi_antigravity_all_25_tickers_2026-11-29.md` (dipindah dari
+  folder brain Antigravity; isi tidak diubah). Laporan per emiten sudah ada di folder sama.
+- Angka dicek ulang dari JSON evaluasi dan CSV: 14 emiten, 214 filing, **2.034/2.139**
+  (95,09%) dengan skor standar, terisi 2.123/2.140, 105 sel ditandai. 2.104/2.139 (98,36%)
+  adalah hitungan bila EMAS/AADI memakai kurs filing -- aturan itu BELUM ada di kode.
+- Baru sejak CP54: PURA, TAPG, TOTL 180/180; TRIN 179/180 (Q2 2022 `total_share`
+  4.205.476 vs label 4.404.476 = jumlah ditempatkan; pola sama dengan koreksi `P13` di
+  CORRECTIONS.md -> usulan label, belum disetujui).
+- Klasifikasi di laporan itu untuk `utang_bank` RCCC/GTRA ("label/konvensi") sudah usang:
+  sejak CP56 (bank saja) itu kesalahan sisi ekstraksi.
+- Antigravity berhenti karena HTTP 429 (menurut laporan itu): sisa TRUK, AKRA, ELSA, ADMR,
+  APEX, ESSA, ITMG, MEDC, ENRG, PGAS (+ARCI hanya run Claude).
+
+### CP58: TRUK dan AKRA diekstraksi Claude (variant `claude`, aturan CP56) (2026-11-30)
+- Subagen `extraction-reader` (Sonnet), satu per filing; halaman dipilih kode. Output
+  `<t>_claude.csv` / `<T>_claude.xlsx`; CSV utama, GT, memori tidak diubah.
+- **TRUK:** 18 filing, 72 permintaan, ronde 2 tanpa permintaan baru. **180/180 vs GT**
+  (`output/evaluation/TRUK_claude_2026-11-30.md`); 179 sel cocok juga tercetak sebagai angka
+  pertama di barisnya.
+- **AKRA:** 19 filing, 76 permintaan, ronde 2 tanpa permintaan baru. **188/190 vs GT**
+  (`output/evaluation/AKRA_claude_2026-11-30.md`); 172 sel cocok tercetak sebagai angka
+  pertama di barisnya.
+- 2 sel beda = Q1 dan Q2 2026 `pendapatan`: label = baris kontrak pelanggan (12.874.280.277 /
+  30.707.936.800 ribu), pipeline = "Total Pendapatan" tercetak (12.940.865.115 /
+  30.842.848.616 ribu, p7). **Disetujui user dan diterapkan 2026-11-30**
+  (`apply_label_corrections.py --akra-revenue --apply`, `AKRA.xlsx` D11/C11, tercatat di
+  CORRECTIONS.md). Skor ulang AKRA **190/190**.
+- Run ronde 2 AKRA lambat karena Mac tidur di baterai (`pmset -g log` 08:03-08:43); pakai
+  `caffeinate -i` untuk run panjang.
+
+### CP59: ELSA diekstraksi Claude -- 12 label berisi kolom pembanding (2026-11-30)
+- 19 filing, 76 permintaan. **178/190 vs GT** (`output/evaluation/ELSA_claude_2026-11-30.md`).
+- 12 selisih semuanya label salah: Q2 2022 neraca (6 sel) = 31 Des 2021; `pendapatan` dan
+  `laba_bersih` Q4 2022/2023/2024 = tahun sebelumnya. CSV Gemini lama (`elsa.csv`) memuat
+  angka salah yang sama (190/190) -> label kemungkinan disalin dari pipeline. **Usulan,
+  belum disetujui; GT tidak diubah.** Rincian di bagian "Tambahan: run Claude" pada
+  `output/evaluation/evaluasi_antigravity_all_25_tickers_2026-11-29.md`.
+
+### CP60: ITMG dan PGAS diekstraksi Claude (2026-11-30)
+- ITMG: 18 filing, 90 permintaan (termasuk `fx_rate`). **178/179 vs GT**; 172 sel cocok
+  tercetak sebagai angka pertama. Selisih Q1 2023 `total_share`: label 1.096.555.900 (=
+  1.129.925.000 dikurangi buyback 2016 33.369.100), tabel p102 31 Maret 2023 1.129.925.000
+  -> usulan koreksi label, belum disetujui. Q3 2025 `total_share` tanpa label.
+- PGAS: 19 filing. **181/190 vs GT**; 173 sel cocok tercetak sebagai angka pertama. 9 selisih
+  = usulan label salah (7 kolom pembanding, `utang_bank` Q2 2023 = jumlah seluruh pinjaman,
+  Q4 2023 tanpa jangka pendek); tabel di laporan gabungan. Belum disetujui, GT tidak diubah.
+- **Temuan lintas emiten:** ELSA (12) dan PGAS (>=7) memperlihatkan CSV Gemini lama dan label
+  memuat kolom pembanding yang sama -> skor 100% lama untuk emiten itu tidak independen.
+
+### CP61: APEX dan ESSA diekstraksi Claude (2026-12-02)
+- ENRG dihentikan atas permintaan user (3 filing sudah punya request, belum dijawab).
+- **ESSA:** 18 filing. **179/180 vs GT.** Selisih Q3 2022 `utang_bank`: label memasukkan
+  21.000.000 US$ kolom pembanding (p5 "Utang bank 13 - 21.000.000") -> usulan label. Halaman
+  `fx_rate` ESSA salah pilih (catatan modal saham); ESSA memang tidak mencetak kurs, fallback
+  kurs BI benar.
+- **APEX:** 18 filing. **141/180 vs GT.** 33 sel = konvensi kurs: grup `fx_rate` kini
+  menemukan kurs filing ("1 IDR 0,0000619") di Q4 2024, Q4 2025, Q1 2025, Q1 2026, sedangkan
+  label dan run lama memakai kurs BI (CP37 menyebut APEX tanpa kurs; itu keliru untuk periode
+  2024+). 5 sel `utang_bank`: baris "Pinjaman" tanpa kata bank (kreditur campuran bank/non-bank
+  menurut catatan) -> pembaca tidak konsisten di bawah aturan CP56; perlu keputusan user. 1 sel
+  `total_share` Q1 2025 terlewat karena halaman tabel 31 Mar 2025 tidak terpilih.
+
+### CP62: `utang_bank` berbasis makna; APEX "Pinjaman" = utang bank (2026-12-02)
+- Kronologi: aturan kata kunci sempat dipasang (label harus menyebut "bank"), lalu dibatalkan
+  setelah dicek bahwa "Pinjaman" APEX di neraca (5.070.409 lancar + 104.939.860 jangka
+  panjang = 110.010.269, Q2 2025 hal. 5) sama persis dengan "Utang bank / Bank loans" di
+  catatan hal. 52 (pinjaman bank yang direstrukturisasi PKPU). Keputusan user: hitung sebagai
+  utang bank, dan model harus memahami makna, bukan menghafal kata.
+- Diubah: `src/prompts.py` bagian 6 (DISAMBIGUATE ditulis ulang: putuskan dari apa pinjaman
+  itu, pakai label, nomor catatan, judul bagian, isi catatan; daftar contoh bank vs bukan bank)
+  dan aturan audit; `memory/extraction/fields/utang_bank.md` ditulis ulang berbasis prinsip
+  (digest 9052ccc83d7e, lint ok). `src/validate.py` kembali ke keadaan CP56 (tanpa tolak
+  "Pinjaman"). Batch label APEX dibatalkan; GT APEX tidak pernah berubah (penulisan ditolak
+  sistem izin). Subset tes **126 passed**.
+- Belum diukur: skor APEX dengan prompt baru (perlu jawab ulang). Catatan pinjaman tidak
+  ikut dikirim ke pembaca untuk baris "Pinjaman" umum (hanya untuk baris gabungan bank/non-
+  bank); prompt meminta "Pinjaman" tetap dilaporkan bila halaman tidak menunjukkan pemberinya.
+
+### CP63: APEX dijalankan ulang dengan aturan `utang_bank` berbasis makna (2026-12-02)
+- Variant `claude_makna`, 18 filing, semua permintaan dijawab ulang (prompt + memori CP62).
+- **143/180 vs GT** (sebelumnya 141/180). Kelima sel `utang_bank` "Pinjaman" kini benar;
+  pembaca konsisten menghitung "Pinjaman" di 18/18 filing dan menulis "lender not shown" di
+  evidence. Sisa 37 sel: 36 = konvensi kurs (Q4 2024, Q4 2025, Q1 2025, Q1 2026: kurs filing
+  vs label kurs BI; termasuk 4 `utang_bank` yang hanya beda kurs) + 1 `total_share` Q1 2025
+  (halaman tabel 31 Mar 2025 tidak terpilih).
+- Dua pembaca (Q3 2022, Q4 2022) melaporkan sempat melihat jawaban lama di folder yang sama;
+  nilainya identik. Pelanggaran kecil independensi, dicatat.
+
+### CP64: Keputusan user -- konversi USD memakai kurs filing (2026-12-02)
+- Penajaman CP37 (kurs filing kasar diganti kurs BI di dalam rentang pembulatannya) dihapus
+  dari `src/normalize.py` (`_sharpen_coarse_rate` dan dua pemanggilnya). Kurs BI tetap dipakai
+  hanya bila filing tidak mencetak kurs. Tes disesuaikan (`test_fx_agent`, `test_guards`):
+  **80 passed**.
+- Dampak terukur sebelumnya (CP-kurs, jalur regex): kurs berubah di MEDC 18, ADMR 18, AADI 7,
+  EMAS 3 filing. Label AADI/ADMR/EMAS sudah memakai kurs filing -> kini cocok.
+- Label MEDC (17 periode, 153 sel) dan APEX (4 periode, 36 sel) memakai kurs BI -> batch
+  `apply_label_corrections.py --filing-fx` disiapkan (nilai baru = USD label x kurs filing; USD
+  label bulat di semua sel). **Diterapkan 2026-12-06 atas perintah user** (`--filing-fx --apply`,
+  tercatat di CORRECTIONS.md). Skor ulang APEX `claude_makna`: **179/180** (sisa 1 `total_share` Q1 2025,
+  halaman tabel saham tidak terpilih).
+
+### CP65: ADMR, ENRG, MEDC diekstraksi Claude -- 25/25 emiten GT selesai (2026-12-06)
+- 55 filing (ADMR 18, ENRG 19, MEDC 18) dijawab subagen `extraction-reader` (sonnet),
+  lalu round 2 `claude_extract.py run --variant claude --no-prices` (exit 1 hanya karena
+  `harga_saham` kosong akibat `--no-prices`; semua filing "ok 10/10").
+- Skor vs GT (`evaluate_output.py`): **ADMR 180/180**, **ENRG 189/190**, **MEDC 178/180**
+  (label MEDC sudah kurs filing, CP64).
+- Selisih dicek ke PDF (GT tidak diubah):
+  - ENRG Q2 2022 `utang_bank`: label 51.544.490 US$ = total pinjaman jangka panjang (p74);
+    periode lain = bagian lancar; pipeline 18.678.584 (p5/p70) -> usulan label. Bagian lancar
+    itu campuran Deutsche Bank 9.450.000 + EFA/Corbin 7.210.524 + Monclare 2.018.060; aturan
+    "bank saja" ketat = 9.450.000. Label ENRG semua periode menghitung seluruh "Pinjaman" ->
+    perlu keputusan user.
+  - MEDC Q1 2022 dan Q3 2022 `utang_bank`: label menambah pinjaman instansi non-bank
+    (88.695; 3.745.970). Pipeline (bank saja) benar -> usulan label.
+- Pemilihan halaman `fx_rate` ENRG meleset di 7 filing (jatuh ke kurs BI; skor tidak
+  terdampak). Tabel saham ENRG "Subtotal / Dikurangi saham treasuri / Total": Total = beredar;
+  `memory/extraction/fields/total_share.md` (pola BBCA) perlu dipersempit.
+- Laporan gabungan diperbarui: `output/evaluation/evaluasi_antigravity_all_25_tickers_2026-11-29.md`.
+
+### CP66: 28 koreksi label hasil evaluasi 25 emiten diterapkan (2026-12-06)
+- User: "koreksi semua labelnya". Batch `EVAL_FIXES` di `scripts/apply_label_corrections.py`
+  (`--eval-fixes --apply`), entri `scripts/label_corrections_2026-12-06_eval_fixes.md`
+  tercatat di CORRECTIONS.md. Nilai baru = angka pipeline untuk sel itu (sudah dicek ke PDF).
+- Sel: ELSA 12 (kolom pembanding), PGAS 9, MEDC Q1/Q3 2022 `utang_bank` (buang non-bank),
+  ITMG Q1 2023 `total_share`, ESSA Q3 2022 `utang_bank`, RCCC Q2 2023 `total_share`
+  (750.000.000), TRIN Q2 2022 `total_share` (4.205.476 beredar), ENRG Q2 2022 `utang_bank`
+  (bagian lancar 18.678.584 US$, konsisten dengan periode ENRG lain).
+- Tidak termasuk: RCCC 13 `utang_bank` (konvensi CP54), sel tanpa label (ITMG Q3 2025,
+  RCCC Q4 2023 `total_share`), dan soal "Pinjaman" ENRG campuran bank/non-bank (label tetap
+  menghitung semua; belum diputuskan).
+- Skor ulang: ELSA 190/190, PGAS 190/190, ITMG 179/179, ESSA 180/180, ENRG 190/190,
+  MEDC 180/180, TRIN antigravity 180/180, RCCC antigravity 116/129.
+
+### CP67: `utang_bank` hanya dari pemberi pinjaman bank, semua emiten (2026-12-06)
+- User: "semua utang itu harus berasal dari bank namanya aja utang bank". Menggantikan CP15.
+- **GT dikoreksi** (`scripts/apply_label_corrections.py`, entri di CORRECTIONS.md):
+  `--enrg-bank-only` 17 sel (non-bank dibuang per pemberi dari catatan 20/26: Monclare, TIS,
+  KCS1, Indies; kurs = kurs yang sudah dipakai label; S8 menggantikan nilai CP66) dan
+  `--trin-bank-only` 18 sel (label lama dikurangi baris non-bank tercetak: Clipan Finance,
+  Sahabat Finansial/Honest; tiga filing tidak konsisten internal: Q1 2022, Q1 2023, Q3 2024).
+- **Pipeline:** skema +`utang_bank_jangka_pendek_components`; grup `bank_note` meminta
+  komponen per pemberi BANK (jangka pendek dan bagian lancar); bila catatan menjawab, jumlah
+  komponen menggantikan baris neraca (`derive_fields`), jumlah > baris = salah baca, baris
+  dipertahankan; `[]` = nil, `null` = catatan tidak merinci. `page_select` memilih halaman
+  catatan pinjaman (sampai 2 catatan) untuk baris "Pinjaman" yang tak menyebut bank.
+  Prompt bagian 6 dan memori `utang_bank.md` diperbarui. Tes diperbarui; test_guards,
+  test_issuer_type, test_mixed_pages lulus (115). Seluruh suite sebelum perubahan akhir:
+  3 gagal yang kini sudah diperbaiki; suite penuh belum dijalankan ulang.
+- **Belum diukur:** rerun ENRG/TRIN lewat pipeline dengan aturan baru (skor 190/190 dan 180/180
+  di CP66 sekarang basi terhadap GT baru).
+- **Butuh keputusan user (bagian lancar tak dirinci per pemberi, tidak bisa dipisah dari cetakan):**
+  APEX (LPEI, BRI, SMI; catatan memanggil semuanya "Utang bank"; apakah LPEI/SMI bank?),
+  AKRA 2022-2024 (IIF dan Berlian Jasa Terminal, non-bank, ikut "hutang bank jangka
+  panjang dan lainnya"), PGAS (JBIC, IBRD: bank berdasarkan nama?). Sapuan catatan hanya
+  satu filing per emiten (Q4 2024); komposisi pemberi bisa berubah antar tahun. RCCC dan DSNG
+  label sudah bank saja (pipeline sebelumnya memasukkan pembiayaan).
+
 ## Pekerjaan tertunda (urutan yang disarankan)
+
+0l. **CP67:** rerun ENRG dan TRIN, ukur; putuskan APEX/AKRA/PGAS (di atas); sapu catatan pinjaman tiap periode emiten lain.
 
 0c. **Ukur ulang di seluruh arsip** (CP42, terputus): skala header baru dan
    `_untitled_cash_flow_after` (skrip di scratchpad hilang bersama sesi; tulis ulang:
@@ -1122,6 +1463,22 @@ Investigasi read-only: tanpa API call, tanpa perubahan kode/workbook. Bukti dari
    (variasi model x1000) dan perbaikan di CP48; baris sudah di-refresh (TRIN 180/180).
    Sisa kecil: Q1 2026 utang_bank salah satu digit (...526 vs tercetak ...426), lolos
    toleransi; refresh Q1_2026 bila ingin persis.
+0h. **Run Antigravity (CP54), menunggu user:** (a) konvensi kurs AADI/ADMR/EMAS (CP37 vs
+   kurs filing); (b) SELESAI (CP56); sisa: `utang_bank_bagian_lancar_components` ada di format respons
+   tetapi tidak di daftar field neraca; ukur ulang ARCI/GTRA/RCCC/JPFA dengan prompt baru; (c) setujui koreksi label RCCC
+   Q2 2023 `total_share` 787.500.000 -> 750.000.000; (d) perbaiki pemilihan halaman saham
+   TLDN dan sel markdown yang menempelkan "-" ke label; (e) apakah melanjutkan menjawab
+   permintaan 15 emiten yang tersisa.
+0j. **APEX (CP61-63):** "Pinjaman" = utang bank (label GT benar); rerun CP63 143/180; konvensi kurs juga berlaku untuk APEX 2024+. Pertimbangkan memilih
+   halaman catatan pinjaman untuk baris "Pinjaman" umum supaya pembaca bisa memastikan pemberi.
+0i. **Usulan label: SELESAI (CP66, 28 sel diterapkan).** Sisa keputusan: apakah "Pinjaman"
+   ENRG: diputuskan bank saja (CP67).
+0k. **ENRG (CP65):** perbaiki pemilihan halaman `fx_rate` (7 filing meleset); persempit
+   catatan memori `total_share.md` untuk pola "Dikurangi saham treasuri".
+0g. **Bank (CP51):** keputusan user untuk `kas` bank (baris "Kas" vs "kas dan setara kas"
+   arus kas); perbaiki `_apply_current_table_guard` untuk subtotal tercetak 100,00 (BBCA
+   Q1 2025 `saham_ditempatkan`). Jadikan alur unduh CP50 skill (daftar ticker -> unduh
+   periode yang belum ada -> pdf-to-excel). BBCA Q1 2024 tidak ada di IDX.
 0f. **Ekstraksi Claude (CP46/47):** perluas dari 1 filing; ukur berpasangan dengan Gemini
    dan dengan baseline tanpa memori (`CLAUDE_MEMORY=off`, exchange dir lain) pada filing
    yang sama sebelum klaim apa pun. Biaya: ~5 permintaan/filing, satu subagen per filing.

@@ -39,6 +39,7 @@ FIELD_TYPES = {
     "total_share": NUMBER,
     "utang_bank_jangka_pendek": NUMBER,
     "utang_bank_bagian_lancar": NUMBER,
+    "utang_bank_jangka_pendek_components": NUMBER_LIST,
     "utang_bank_bagian_lancar_components": NUMBER_LIST,
     "total_ekuitas": NUMBER,
     "kepentingan_non_pengendali": NUMBER,
@@ -50,6 +51,10 @@ FIELD_TYPES = {
     "currency": TEXT,
     "reporting_scale": TEXT,
     "statement_scope": TEXT,
+    "fx_rate_quoted": NUMBER,
+    "fx_rate_unit_idr": NUMBER,
+    "fx_rate_direction": TEXT,
+    "fx_rate_evidence": TEXT,
 }
 
 
@@ -64,7 +69,7 @@ class FinancialStatementExtraction:
     - total_aset_lancar: "Total Aset Lancar"
     - kas: "Kas dan Setara Kas"
     - liabilitas: "Total Liabilitas"
-    - utang_bank: short-term and current-maturity loans from banks and non-bank financial institutions
+    - utang_bank: short-term and current-maturity bank loans (combined bank/non-bank rows count)
     - ekuitas: "Ekuitas yang Diatribusikan kepada Pemilik Induk" (EXCLUDE Kepentingan Non Pengendali)
     - laba_bersih: "Laba ... Tahun Berjalan yang Diatribusikan kepada Pemilik Induk" (EXCLUDE Kepentingan Non Pengendali)
     - pendapatan: "Pendapatan dari Kontrak dengan Pelanggan"
@@ -79,7 +84,7 @@ class FinancialStatementExtraction:
     total_aset_lancar: Optional[float] = None
     kas: Optional[float] = None
     liabilitas: Optional[float] = None
-    utang_bank: Optional[float] = None            # DERIVED: short-term + current-maturity financial-institution loans
+    utang_bank: Optional[float] = None            # DERIVED: short-term + current-maturity bank loans
     ekuitas: Optional[float] = None               # DERIVED = total_ekuitas - kepentingan_non_pengendali          # Ekuitas yang Diatribusikan (exclude non-controlling)
     
     # Income statement items
@@ -100,7 +105,8 @@ class FinancialStatementExtraction:
     # into "copy the number beside this label", and the combination becomes code.
     utang_bank_jangka_pendek: Optional[float] = None      # under "Liabilitas Jangka Pendek"
     utang_bank_bagian_lancar: Optional[float] = None      # under "Bagian lancar atas liabilitas jangka panjang"
-    utang_bank_bagian_lancar_components: Optional[list] = None  # current portions by financial-institution lender
+    utang_bank_jangka_pendek_components: Optional[list] = None  # short-term loans by BANK lender, from the loan note
+    utang_bank_bagian_lancar_components: Optional[list] = None  # current portions by BANK lender, from the loan note
     total_ekuitas: Optional[float] = None                 # "Total Ekuitas" (includes NCI)
     kepentingan_non_pengendali: Optional[float] = None    # "Kepentingan Non-Pengendali", often negative
 
@@ -129,6 +135,12 @@ class FinancialStatementExtraction:
     currency: Optional[str] = None                 # "USD" or "IDR"
     reporting_scale: Optional[str] = None          # "FULL" | "THOUSANDS" | "MILLIONS" | "BILLIONS"
     statement_scope: Optional[str] = None          # "CONSOLIDATED" or "PARENT_ONLY"
+
+    # Exchange rate (populated by AI agent on USD filings; arithmetic stays in code)
+    fx_rate_quoted: Optional[float] = None         # printed rate figure for current period
+    fx_rate_unit_idr: Optional[float] = None       # Rupiah unit (e.g. 1, 1000, 10000)
+    fx_rate_direction: Optional[str] = None        # "idr_per_usd" | "usd_per_idr"
+    fx_rate_evidence: Optional[str] = None         # verbatim printed quote line
     
     def to_dict(self):
         """Convert to dictionary."""
@@ -146,6 +158,7 @@ class FinancialStatementExtraction:
             "total_share": self.total_share,
             "utang_bank_jangka_pendek": self.utang_bank_jangka_pendek,
             "utang_bank_bagian_lancar": self.utang_bank_bagian_lancar,
+            "utang_bank_jangka_pendek_components": self.utang_bank_jangka_pendek_components,
             "utang_bank_bagian_lancar_components": self.utang_bank_bagian_lancar_components,
             "total_ekuitas": self.total_ekuitas,
             "kepentingan_non_pengendali": self.kepentingan_non_pengendali,
@@ -157,6 +170,10 @@ class FinancialStatementExtraction:
             "currency": self.currency,
             "reporting_scale": self.reporting_scale,
             "statement_scope": self.statement_scope,
+            "fx_rate_quoted": self.fx_rate_quoted,
+            "fx_rate_unit_idr": self.fx_rate_unit_idr,
+            "fx_rate_direction": self.fx_rate_direction,
+            "fx_rate_evidence": self.fx_rate_evidence,
         }
     
     @classmethod
@@ -227,8 +244,8 @@ EXCEL_ROWS = {
     "total_aset_lancar":          (5,  "total aset lancar"),
     "kas":                        (6,  "KAS"),
     "liabilitas":                 (7,  "liabilitas"),
-    # Workbook label is preserved verbatim; user clarifies this also includes
-    # non-bank financial-institution loans such as finance-company borrowing.
+    # Workbook label is preserved verbatim; clarified by the user:
+    # only bank loans (user decision 2026-11-29); combined bank/non-bank rows count.
     "utang_bank":                 (8,  "Utang Bank SAJA Jangka Pendek + Panjang jatuh tempo"),
     "ekuitas":                    (9,  "ekuitas"),
     "laba_bersih":                (10, "laba bersih"),

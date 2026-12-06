@@ -1,0 +1,250 @@
+{
+ "ticker": "ARCI",
+ "date": "2026-11-29",
+ "has_labels": true,
+ "filings": [
+  {
+   "period": "Q3 2025",
+   "file": "Q3_2025_ARCI.pdf",
+   "status": "ok",
+   "issues": "",
+   "notes": "",
+   "error": "",
+   "pages_selected": "5 6 7 8 9 10 11 12 21 78",
+   "pdf_found": true
+  }
+ ],
+ "cells": [
+  {
+   "period": "Q3 2025",
+   "field": "aset",
+   "pred": 15886383333333,
+   "label": 15886383333333,
+   "status": "correct",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "USD FULL",
+     "first_on_line": true,
+     "line": "Total Aset 953.183.000 865.399.797 Total Assets"
+    },
+    {
+     "page": 7,
+     "reading": "USD FULL",
+     "first_on_line": true,
+     "line": "Total Liabilitas dan Ekuitas 953.183.000 865.399.797 Total Liabilities and Equity"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2025_ARCI.pdf"
+  },
+  {
+   "period": "Q3 2025",
+   "field": "total_aset_lancar",
+   "pred": 2184739283333,
+   "label": 2184739283333,
+   "status": "correct",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "USD FULL",
+     "first_on_line": true,
+     "line": "Total Aset Lancar 131.084.357 92.788.106 Total Current Assets"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2025_ARCI.pdf"
+  },
+  {
+   "period": "Q3 2025",
+   "field": "kas",
+   "pred": 390399600000,
+   "label": 390399600000,
+   "status": "correct",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 5,
+     "reading": "USD FULL",
+     "first_on_line": true,
+     "line": "Kas dan setara kas 23.423.976 5 4.537.084 Cash and cash equivalents"
+    },
+    {
+     "page": 12,
+     "reading": "USD FULL",
+     "first_on_line": true,
+     "line": "Akhir Periode 23.423.976 5 9.422.820 At the End of the period"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2025_ARCI.pdf"
+  },
+  {
+   "period": "Q3 2025",
+   "field": "liabilitas",
+   "pred": 10153818500000,
+   "label": 10153818500000,
+   "status": "correct",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 6,
+     "reading": "USD FULL",
+     "first_on_line": true,
+     "line": "Total Liabilitas 609.229.110 592.443.636 Total Liabilities"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2025_ARCI.pdf"
+  },
+  {
+   "period": "Q3 2025",
+   "field": "utang_bank",
+   "pred": 1852997600000,
+   "label": 1852997600000,
+   "status": "correct",
+   "hint": "",
+   "pred_printed": [],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2025_ARCI.pdf"
+  },
+  {
+   "period": "Q3 2025",
+   "field": "ekuitas",
+   "pred": 5721647966667,
+   "label": 5721647966667,
+   "status": "correct",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "USD FULL",
+     "first_on_line": true,
+     "line": "343.298.878 272.906.015"
+    },
+    {
+     "page": 7,
+     "reading": "USD FULL",
+     "first_on_line": true,
+     "line": "Total Ekuitas 343.953.890 272.956.161 Total Equity"
+    },
+    {
+     "page": 10,
+     "reading": "USD FULL",
+     "first_on_line": false,
+     "line": "Saldo per 30 September 2025 (Tidak diaudit) 20.350.482 95.790.451 (5.105.641) (1.156.283 ) 300.000 233.119.869 343.298.878 655.012 343.953.890 Balance as of 30 September 2025 (Unau"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2025_ARCI.pdf"
+  },
+  {
+   "period": "Q3 2025",
+   "field": "laba_bersih",
+   "pred": 1174628250000,
+   "label": 1174628250000,
+   "status": "correct",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 9,
+     "reading": "USD FULL",
+     "first_on_line": true,
+     "line": "Pemilik entitas induk 70.477.695 (3.894.662) Owners of the parent"
+    },
+    {
+     "page": 9,
+     "reading": "USD FULL",
+     "first_on_line": true,
+     "line": "Pemilik entitas induk 70.392.863 (3.706.009) Owners of the parent"
+    },
+    {
+     "page": 10,
+     "reading": "USD FULL",
+     "first_on_line": true,
+     "line": "Laba periode berjalan - - - - - 70.477.695 70.477.695 615.151 71.092.846 Profit for the period"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2025_ARCI.pdf"
+  },
+  {
+   "period": "Q3 2025",
+   "field": "pendapatan",
+   "pred": 5478341016667,
+   "label": 5478341016667,
+   "status": "correct",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 8,
+     "reading": "USD FULL",
+     "first_on_line": true,
+     "line": "dengan pelanggan 328.700.461 24 215.306.622 with customers"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2025_ARCI.pdf"
+  },
+  {
+   "period": "Q3 2025",
+   "field": "kas_dari_aktivitas_operasi",
+   "pred": 1450888483333,
+   "label": 1450888483333,
+   "status": "correct",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 10,
+     "reading": "USD THOUSANDS",
+     "first_on_line": false,
+     "line": "Saldo per 30 September 2024 (Tidak diaudit) 20.350.482 95.790.451 (5.105.641) (183.895 ) 300.000 147.677.494 258.828.891 87.076 258.915.967 Balance as of 30 September 2024 (Unaudit"
+    },
+    {
+     "page": 11,
+     "reading": "USD FULL",
+     "first_on_line": true,
+     "line": "Aktivitas Operasi 87.053.309 66.285.786 Operating Activities"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2025_ARCI.pdf"
+  },
+  {
+   "period": "Q3 2025",
+   "field": "total_share",
+   "pred": 24835000000,
+   "label": 24835000000,
+   "status": "correct",
+   "hint": "",
+   "pred_printed": [
+    {
+     "page": 7,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "24.835.000.000 saham 20.350.482 1,21 20.350.482 24,835,000,000 shares"
+    },
+    {
+     "page": 78,
+     "reading": "COUNT",
+     "first_on_line": true,
+     "line": "Total 24.835.000.000 100,00% 20.350.482 Total"
+    }
+   ],
+   "label_printed": [],
+   "abstained": false,
+   "file": "Q3_2025_ARCI.pdf"
+  }
+ ]
+}

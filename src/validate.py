@@ -351,6 +351,30 @@ def filing_prints_unbalanced(e, document_text: str) -> str | None:
             f"(gap {e.aset - total:,.0f}); the printed figures are reported")
 
 
+_SYIRKAH = re.compile(r"dana\s+syirkah\s+temporer|temporary\s+syirkah\s+funds", re.I)
+
+
+def temporary_syirkah_explains_gap(e, document_text: str) -> str | None:
+    """A bank with a sharia unit prints "Dana syirkah temporer" BETWEEN liabilities and
+    equity: assets = liabilities + temporary syirkah funds + equity. BBCA prints it in
+    every filing (2022-2026), so the two-term identity fails by exactly that line and
+    the check withheld assets, liabilities and equity on all 18 filings (2026-11-17).
+    Returns a note when a printed syirkah line's current figure equals the gap."""
+    if not document_text or not _present(e.aset, e.liabilitas, e.total_ekuitas):
+        return None
+    gap = e.aset - (e.liabilitas + e.total_ekuitas)
+    if abs(gap) <= max(abs(e.aset) * 1e-6, 1):
+        return None
+    for line in document_text.splitlines():
+        if not _SYIRKAH.search(line):
+            continue
+        amounts = grouped_numbers(line)
+        if amounts and abs(amounts[0] - gap) <= max(abs(gap) * 1e-6, 0.5):
+            return (f"assets = liabilitas + dana syirkah temporer {gap:,.0f} + total "
+                    f"ekuitas; the printed balance sheet balances")
+    return None
+
+
 def validate_against_document(e, document_text: str) -> list:
     """Checks that need the filing text, not just the extracted values.
 
@@ -751,7 +775,11 @@ def repair_separated_lead_digits(extraction, page_texts: dict) -> list:
 
 _NON_BANK_ROW = re.compile(
     r"sewa|lease|pajak|tax|imbalan|employee|benefit|royalti|royalt|usaha\b|trade\s+pay|"
-    r"provisi|provision|pelanggan|customer|kontrak|contract|akrual|accru", re.I)
+    r"provisi|provision|pelanggan|customer|kontrak|contract|akrual|accru|"
+    # Lenders that are not banks (user decision 2026-11-29). A row also naming a
+    # bank is still a bank row: _non_bank_only checks that.
+    r"pembiayaan\s+konsumen|consumer\s+financ|musyarakah|"
+    r"pembiayaan\s+(?:atas\s+)?perolehan", re.I)
 
 
 def _row_labels_for(document_text: str, value: float) -> list:

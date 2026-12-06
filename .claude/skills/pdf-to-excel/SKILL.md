@@ -42,8 +42,8 @@ unless `--overwrite`. A blank cell is coloured red with the reason as a comment.
    python scripts/pdf_to_excel.py --ticker TRUK --inbox ~/Downloads/idx --dry-run
    ```
    It lists what would be filed (`copy` / `skip` / `conflict`) and which PDFs would be
-   extracted. Tell the user how many filings (about 5 requests and one reader subagent
-   each). A `conflict` is never forced: report it, and leave
+   extracted. Tell the user how many filings (about 4-6 requests — including `fx_rate`
+   text+image for USD filings — and one reader subagent each). A `conflict` is never forced: report it, and leave
    `organize_filings.py --overwrite` to the user's decision. For a big batch, use
    `--only Q1_2023 ...` to go in chunks.
 

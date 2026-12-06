@@ -29,7 +29,8 @@ from llm import get_provider_chain, parse_json, LLMError, LLMUnavailable
 from claudecode import raise_if_pending
 from validate import (ValidationIssue, WARNING, repair_misclassified_short_term_debt,
                       repair_current_maturity_from_long_term, repair_non_bank_component,
-                      validate, validate_against_document, filing_prints_unbalanced)
+                      validate, validate_against_document, filing_prints_unbalanced,
+                      temporary_syirkah_explains_gap)
 from confidence import score_extraction, apply_abstention
 
 
@@ -173,13 +174,17 @@ def build_document_text(page_texts: dict, condense: Optional[bool] = None) -> st
 from numfmt import parse_grouped_number as _parse_indonesian_number
 
 
+_LEADING_DECIMAL = re.compile(r"^[+-]?(?:0[.,]|[.,])\d+$")
+
+
 def _coerce_numbers(data: dict) -> dict:
     """Turn numeric strings into floats; leave anything unparseable as None."""
     list_fields = ("total_share_components", "kas_components",
+                   "utang_bank_jangka_pendek_components",
                    "utang_bank_bagian_lancar_components")
-    numeric = [f for f in FIELDS if f not in
-               ("period_end_date", "currency", "reporting_scale", "statement_scope")
-               + list_fields]
+    text_fields = ("period_end_date", "currency", "reporting_scale", "statement_scope",
+                   "fx_rate_direction", "fx_rate_evidence")
+    numeric = [f for f in FIELDS if f not in text_fields + list_fields]
     for list_field in list_fields:
         components = data.get(list_field)
         if isinstance(components, list):
@@ -195,6 +200,18 @@ def _coerce_numbers(data: dict) -> dict:
             data[key] = None
             continue
         if isinstance(value, str):
+            raw = value.strip()
+            if _LEADING_DECIMAL.match(raw):
+                normalised = raw.replace(",", ".")
+                if normalised.startswith("."):
+                    normalised = "0" + normalised
+                elif normalised.startswith(("-.", "+.")):
+                    normalised = normalised[0] + "0" + normalised[1:]
+                try:
+                    data[key] = float(normalised)
+                except ValueError:
+                    data[key] = None
+                continue
             # The model was told to strip separators, but a filing's own formatting
             # leaks through often enough to be worth handling properly.
             data[key] = _parse_indonesian_number(value)
@@ -224,15 +241,18 @@ GROUP_FIELDS = {
     # only source of the share counts.
     "share_capital": ["total_share", "total_share_components", "saham_beredar", "saham_treasuri"],
 }
-# Internal pipeline-only slice. It is deliberately separate from GROUP_FIELDS because
-# the agentic extractor exposes that mapping as its report-tool contract; the bank note
-# is selected deterministically and is not an agent statement group.
+FX_FIELDS = ("fx_rate_quoted", "fx_rate_unit_idr", "fx_rate_direction", "fx_rate_evidence")
+# Internal pipeline-only slices. Kept separate from GROUP_FIELDS because the agentic
+# extractor exposes GROUP_FIELDS as its report-tool contract; bank_note and fx_rate are
+# selected deterministically for the pipeline.
 PIPELINE_GROUP_FIELDS = {
     **GROUP_FIELDS,
-    "bank_note": ["utang_bank_bagian_lancar_components"],
+    "bank_note": ["utang_bank_jangka_pendek_components", "utang_bank_bagian_lancar_components"],
+    "fx_rate":   list(FX_FIELDS),
 }
 SHARE_FIELDS = ("total_share", "total_share_components", "saham_beredar", "saham_treasuri")
-BANK_COMPONENT_FIELDS = ("utang_bank_bagian_lancar_components",)
+BANK_COMPONENT_FIELDS = ("utang_bank_jangka_pendek_components",
+                         "utang_bank_bagian_lancar_components")
 ALWAYS = ["period_end_date", "currency", "reporting_scale", "statement_scope"]
 # Fields read straight off a statement line, where null means the model missed the line
 # rather than that the filing has none. Components, derived fields and share counts are
@@ -242,13 +262,11 @@ TEXT_RETRY_FIELDS = ("aset", "total_aset_lancar", "kas", "liabilitas", "pendapat
 
 
 def group_pages(page_texts: dict, share_pages: list = None,
-                bank_pages: list = None) -> dict:
+                bank_pages: list = None, fx_pages: list = None) -> dict:
     """Group the selected pages by the statement each one carries.
 
-    A share-capital note is pulled out of whatever group it fell into and asked its
-    own narrow question. It is not a statement, so letting it inherit the group of
-    the page before it would put an unrelated note in front of the model alongside
-    the balance sheet -- the opposite of what splitting by statement is for.
+    A share-capital note, bank-loan note, or FX-rate note is pulled out of whatever group
+    it fell into and asked its own narrow question.
     """
     groups = classify_pages(page_texts)
     for page in share_pages or []:
@@ -267,12 +285,68 @@ def group_pages(page_texts: dict, share_pages: list = None,
                     del groups[name]
     if bank_pages:
         groups["bank_note"] = sorted(bank_pages)
+    for page in fx_pages or []:
+        for name in list(groups):
+            if page in groups[name]:
+                groups[name] = [p for p in groups[name] if p != page]
+                if not groups[name]:
+                    del groups[name]
+    if fx_pages:
+        groups["fx_rate"] = sorted(fx_pages)
     return groups
+
+
+def _asked_fields(group: str, pdf_path) -> Optional[list]:
+    """The group's fields, minus those that do not apply to this issuer (banks: user's
+    decision 2026-11-17, src/issuer_type.py). A group left with none is not asked."""
+    from issuer_type import not_applicable_keys, ticker_of_path
+    fields = PIPELINE_GROUP_FIELDS.get(group)
+    skip = not_applicable_keys(ticker_of_path(pdf_path))
+    if fields is None or not skip:
+        return fields
+    return [f for f in fields if f not in skip]
 
 
 def _focus_prompt(fields: list, group: str = "") -> str:
     """Restrict one request to a named subset of fields."""
     wanted = ", ".join(fields + ALWAYS)
+    if group == "fx_rate":
+        return (
+            "Extract the period-end USD/IDR closing exchange rate disclosed in these "
+            "foreign-currency note pages for the CURRENT reporting period.\n\n"
+            "HOW TO READ THESE PAGES\n"
+            "- Read BOTH the rendered page image(s) (authoritative for column layout and "
+            "period date headers) AND the page text below (helpful for verifying exact digits).\n"
+            "- Take ONLY the CURRENT reporting period column (check the column header date; "
+            "never take the comparative prior-year/prior-quarter column).\n"
+            "- Take ONLY the USD / Indonesian Rupiah (Rp / IDR) row. Ignore EUR, SGD, JPY, "
+            "AUD, CNY, and ignore historical transaction / share-transfer / rights-issue rates.\n"
+            "- Do NOT divide or convert the rate in your head. Report the number AS PRINTED "
+            "and its Rupiah unit; code performs the exact division.\n\n"
+            "TWO QUOTATION DIRECTIONS (placeholder figures only):\n"
+            "1. \"idr_per_usd\" (direct: Rupiah per 1 US Dollar):\n"
+            "   - \"1 Dolar AS/Rp   15.555,00\" or \"Rupiah per AS$   15,555\"\n"
+            "   -> fx_rate_quoted: 15555, fx_rate_unit_idr: 1, fx_rate_direction: \"idr_per_usd\"\n"
+            "2. \"usd_per_idr\" (inverse: US Dollars per N Rupiah):\n"
+            "   - \"1.000 Rupiah   0,0666\"  -> fx_rate_quoted: 0.0666, fx_rate_unit_idr: 1000, fx_rate_direction: \"usd_per_idr\"\n"
+            "   - \"10.000 Rupiah   0.66\"   -> fx_rate_quoted: 0.66, fx_rate_unit_idr: 10000, fx_rate_direction: \"usd_per_idr\"\n"
+            "   - \"Rupiah/AS$1   0,000066\" -> fx_rate_quoted: 0.000066, fx_rate_unit_idr: 1, fx_rate_direction: \"usd_per_idr\"\n\n"
+            "EVIDENCE & UNDISCLOSED RATES:\n"
+            "- Copy the verbatim printed row into fx_rate_evidence (preserving trailing zeroes "
+            "such as \"0,000060\", because code uses them to measure rounding precision).\n"
+            "- If the filing only states a policy (e.g. \"using Bank Indonesia's middle rate\") "
+            "without printing a numeric USD/IDR rate for the current period, return null for "
+            "fx_rate_quoted, fx_rate_unit_idr, and fx_rate_direction (code will apply Bank "
+            "Indonesia's published middle rate).\n"
+            "- Leave currency, reporting_scale, statement_scope, and period_end_date null "
+            "unless clearly shown; do NOT set currency to \"IDR\" merely because this note "
+            "lists a Rupiah exchange rate.\n\n"
+            "=== THIS REQUEST ONLY ===\n"
+            f"These pages contain ONLY the foreign-currency exchange rate note. Extract EXACTLY "
+            f"these fields and nothing else: {wanted}. Include every requested key in the JSON. "
+            f"Return null when a requested field is not supported by these pages. Omit all other "
+            f"fields from your JSON."
+        )
     prompt = (f"{EXTRACTION_PROMPT}\n\n"
             f"=== THIS REQUEST ONLY ===\n"
             f"These pages contain ONLY part of the statements. Extract EXACTLY these "
@@ -281,14 +355,23 @@ def _focus_prompt(fields: list, group: str = "") -> str:
             f"never fill it from another period or an unrelated row. Omit all other "
             f"fields from your JSON.")
     if group == "bank_note":
-        prompt += ("\n\nFor utang_bank_bagian_lancar_components, read the "
-                   "current-period amounts owed to banks AND non-bank financial "
-                   "institutions, including finance companies. Include each financial "
-                   "institution lender once; exclude leases, non-financial lenders, "
-                   "subtotals, prior-period amounts, and long-term portions. For current "
-                   "maturities, use amounts under 'Dikurangi bagian lancar' / 'Less "
-                   "current portion'. Preserve signs exactly as printed; code sums "
-                   "the components. Return null if the note does not disclose them.")
+        prompt += ("\n\nThese are the company's loan notes. utang_bank counts BANK "
+                   "lenders only (user rule 2026-12-06): a lender is a bank when its name "
+                   "says so (PT Bank ..., ... Bank AG, ... Bank Ltd). Finance companies, "
+                   "non-bank financial institutions, trading partners, funds, related "
+                   "parties and shareholders are NOT banks, even inside a 'bank loans' "
+                   "note or a combined 'bank and non-bank' row.\n"
+                   "utang_bank_jangka_pendek_components: the current-period amount of each "
+                   "BANK lender in the short-term loan table.\n"
+                   "utang_bank_bagian_lancar_components: the current-period amount of each "
+                   "BANK lender in the current portion of long-term loans ('Dikurangi bagian "
+                   "lancar' / 'Less current portion' / 'jatuh tempo dalam satu tahun').\n"
+                   "Each bank lender once; no subtotals, prior-period amounts or long-term "
+                   "remainders. Preserve signs as printed; code sums the components. "
+                   "Return [] when the table is shown and has no bank lender (or only a "
+                   "dash for the current period). Return null when these pages do not show "
+                   "that table broken down by lender -- e.g. the current portion is printed "
+                   "only as one total for several lenders.")
     return prompt
 
 
@@ -302,25 +385,33 @@ def derive_fields(extraction) -> list:
     """
     warnings = []
 
-    # A combined bank/non-bank financial-institution balance-sheet row belongs in
-    # utang_bank. The note can expose the components; sum all financial-institution
-    # lenders after confidence checks each component against the filing.
-    components = extraction.utang_bank_bagian_lancar_components
-    if components:
+    # utang_bank counts bank lenders only (user rule 2026-12-06). A balance-sheet row
+    # can mix lenders -- "Utang bank dan lembaga keuangan non-bank" (TRIN: Clipan
+    # Finance), or a generic "Pinjaman" (ENRG: TIS Petroleum, KCS1, Indies beside
+    # Deutsche Bank and Mandiri) -- so when the loan note lists the bank lenders, their
+    # sum replaces the row. [] means the note shows no bank lender: nil. null means the
+    # note gave no per-lender figure, and the statement row stands.
+    for scalar, comp_field in (
+            ("utang_bank_jangka_pendek", "utang_bank_jangka_pendek_components"),
+            ("utang_bank_bagian_lancar", "utang_bank_bagian_lancar_components")):
+        components = getattr(extraction, comp_field, None)
+        if components is None:
+            continue
         computed = sum(abs(float(value)) for value in components)
-        existing = extraction.utang_bank_bagian_lancar
-        if existing is not None and abs(existing - computed) > 1:
-            warnings.append("utang_bank_bagian_lancar disagrees with financial-institution note "
-                            f"components summing to {computed:,.0f}; keeping statement total")
-        # The balance-sheet subtotal includes all qualifying lenders and is the
-        # authoritative total. Note components are a fallback only when that row is
-        # absent; incomplete lender extraction must not replace a printed subtotal.
-        # A nil is not a printed subtotal: TRIN Q2 2022 answered 0 for the balance
-        # sheet while its note listed four lenders summing to exactly the printed
-        # 590.740.287, and the 0 won.
-        if existing is None or (existing == 0 and computed > 0):
-            extraction.utang_bank_bagian_lancar = computed
-            extraction._utang_bank_current_from_components = True
+        existing = getattr(extraction, scalar)
+        # Bank lenders are part of the row, never more than it: a larger sum means a
+        # prior-period column or a long-term remainder was read.
+        # A nil row is not a ceiling: TRIN Q2 2022 answered 0 for the statement while
+        # the note showed the lenders.
+        if existing and computed > abs(existing) + 1:
+            warnings.append(f"{scalar}: bank lenders in the note sum to {computed:,.0f}, "
+                            f"more than the statement row {existing:,.0f}; keeping the row")
+            continue
+        if existing is not None and abs(abs(existing) - computed) > 1:
+            warnings.append(f"{scalar}: statement row {existing:,.0f} includes non-bank "
+                            f"lenders; using bank lenders from the note, {computed:,.0f}")
+        setattr(extraction, scalar, computed)
+        setattr(extraction, f"_{scalar}_from_components", True)
 
     short = extraction.utang_bank_jangka_pendek
     current = extraction.utang_bank_bagian_lancar
@@ -435,6 +526,29 @@ def extract_group_from_images(pdf_path: str, pages: list, provider, prompt: str,
     return FinancialStatementExtraction.from_dict(_coerce_numbers(data))
 
 
+def extract_group_with_images_and_text(pdf_path: str, pages: list, text: str,
+                                       provider, prompt: str,
+                                       usage=None) -> Optional[FinancialStatementExtraction]:
+    """One group read from BOTH rendered PNG page image(s) and page text.
+
+    Used for `fx_rate` so the model sees the real table layout and date column headers
+    (image) while also having exact characters to cross-check digits (text).
+    """
+    dpi = int(os.getenv("IMAGE_DPI", "150"))
+    images = []
+    for n in pages or []:
+        try:
+            images.append(base64.standard_b64encode(
+                render_pdf_page_to_image(pdf_path, n, dpi=dpi)).decode())
+        except Exception as exc:
+            print(f"    \u2717 render page {n+1}: {exc}")
+    user = f"{prompt}\n\nDOCUMENT:\n{text}" if text else prompt
+    raw = provider.complete(SYSTEM_PROMPT, user, images=images or None, usage=usage)
+    data = parse_json(raw)
+    data.pop("evidence", None)
+    return FinancialStatementExtraction.from_dict(_coerce_numbers(data))
+
+
 def extract_from_text(document_text: str, provider,
                       prompt: Optional[str] = None,
                       usage=None) -> Optional[FinancialStatementExtraction]:
@@ -459,6 +573,7 @@ FIELDS = [
     "total_ekuitas", "kepentingan_non_pengendali", "total_share_components",
     "kas_components", "saham_beredar", "saham_treasuri",
     "currency", "reporting_scale", "statement_scope",
+    *FX_FIELDS,
 ]
 
 
@@ -607,20 +722,20 @@ def _apply_comparative_column_guard(merged, page_texts, pdf_path) -> None:
 
 
 def merge_group(merged, part, group: str):
-    """Merge one statement group's answer; share counts come only from the shareholder table.
-
-    total_share is the count outstanding, and only the shareholder table says what is
-    outstanding. A count a statement group volunteers anyway -- the issued count on the
-    share-capital line, or worse, DSNG's 10.599.850.000, issued capital divided by par
-    value and printed nowhere -- is dropped rather than merged, so it can neither beat
-    the table's answer nor stand in for a missing one.
-
-    Everything else keeps the first-non-null rule.
+    """Merge one statement group's answer; share counts come only from the shareholder table,
+    and FX fields come only from the foreign-currency note.
     """
     if part is None:
         return merged
     if group != "share_capital":
         for name in SHARE_FIELDS:
+            setattr(part, name, None)
+    if group != "fx_rate":
+        for name in FX_FIELDS:
+            setattr(part, name, None)
+    else:
+        # Note 2 mentions Rupiah in its FX table; never let it overwrite primary statement metadata.
+        for name in ALWAYS:
             setattr(part, name, None)
     return merge_extractions(merged, part)
 
@@ -660,7 +775,12 @@ def assess(extraction, page_texts: dict) -> dict:
     non_bank_repairs = repair_non_bank_component(extraction, structural_text)
     issues = validate(extraction) + validate_against_document(extraction, structural_text)
     unbalanced = filing_prints_unbalanced(extraction, structural_text)
-    if unbalanced:
+    syirkah = temporary_syirkah_explains_gap(extraction, structural_text)
+    if syirkah:
+        # Not an error and implicates no field: the sheet has a third section.
+        issues = [i for i in issues if i.rule != "balance_sheet_identity"]
+        issues.append(ValidationIssue("temporary_syirkah_funds", WARNING, syirkah, ()))
+    elif unbalanced:
         issues = [i for i in issues if i.rule != "balance_sheet_identity"]
         issues.append(ValidationIssue("filing_unbalanced", WARNING, unbalanced,
                                       ("aset", "liabilitas", "total_ekuitas")))
@@ -734,6 +854,7 @@ def extract_from_pdf(pdf_path: str, page_numbers: Optional[list] = None,
 
     share_pages = []
     bank_pages = []
+    fx_pages = []
     if page_numbers is None:
         print(f"\n\U0001F4C4 Selecting pages from {Path(pdf_path).name}...")
         with usage.stage("select_pages"):
@@ -741,6 +862,7 @@ def extract_from_pdf(pdf_path: str, page_numbers: Optional[list] = None,
         page_numbers = selection.pages
         share_pages = selection.share_capital_pages
         bank_pages = selection.bank_loan_pages
+        fx_pages = selection.fx_rate_pages
         print(f"  Method: {selection.method}")
         print(f"  Pages: {[p+1 for p in page_numbers]} (1-indexed)")
         if share_pages:
@@ -749,6 +871,8 @@ def extract_from_pdf(pdf_path: str, page_numbers: Optional[list] = None,
             print("  ⚠ no shareholder table found; total_share will be empty")
         if bank_pages:
             print(f"  Financial-institution loan note: {[p+1 for p in bank_pages]}")
+        if fx_pages:
+            print(f"  FX rate note: {[p+1 for p in fx_pages]} (text + image)")
         print(f"  Reduction: {len(page_numbers)}/{selection.total_pages} pages "
               f"({100*(1-len(page_numbers)/selection.total_pages):.1f}% reduction)")
 
@@ -781,7 +905,7 @@ def extract_from_pdf(pdf_path: str, page_numbers: Optional[list] = None,
                 with usage.stage("extract"):
                     result = _extract_from_images(pdf_path, page_numbers, config,
                                                   provider, page_texts, share_pages, bank_pages,
-                                                  usage=usage)
+                                                  fx_pages=fx_pages, usage=usage)
             except LLMUnavailable as exc:
                 unavailable.append(f"{provider.name}: {exc}")
                 continue
@@ -798,7 +922,7 @@ def extract_from_pdf(pdf_path: str, page_numbers: Optional[list] = None,
             if not any(len(t.strip()) >= MIN_TEXT_CHARS for t in page_texts.values()):
                 page_texts = ocr_pages(pdf_path, page_numbers)
 
-        groups = group_pages(page_texts, share_pages, bank_pages) if split else {}
+        groups = group_pages(page_texts, share_pages, bank_pages, fx_pages) if split else {}
         if not groups:
             groups = {"all": sorted(page_texts)}
 
@@ -846,7 +970,7 @@ def extract_from_pdf(pdf_path: str, page_numbers: Optional[list] = None,
                     with usage.stage("extract"):
                         result = _extract_from_images(pdf_path, page_numbers, config,
                                                       provider, page_texts, share_pages, bank_pages,
-                                                      usage=usage)
+                                                      fx_pages=fx_pages, usage=usage)
                 except LLMUnavailable as exc:
                     unavailable.append(f"{provider.name}: {exc}")
                     continue
@@ -866,34 +990,40 @@ def extract_from_pdf(pdf_path: str, page_numbers: Optional[list] = None,
         failed = False
         group_failures = []
         for group, pages in groups.items():
-            if PIPELINE_GROUP_FIELDS.get(group) == []:
+            if _asked_fields(group, pdf_path) == []:
                 continue
             # Markdown is never condensed: dropping lines that carry no figure would
             # take the header row with them, and a table without its header is exactly
             # the ambiguity this mode exists to remove.
-            text = build_document_text({n: for_model[n] for n in pages},
+            text = build_document_text({n: for_model[n] for n in pages if n in for_model},
                                        condense=mode != "markdown")
-            if not text:
+            if not text and group != "fx_rate":
                 continue
-            fields = PIPELINE_GROUP_FIELDS.get(group)
+            fields = _asked_fields(group, pdf_path)
             prompt = _focus_prompt(fields, group) if fields else EXTRACTION_PROMPT
-            print(f"  [{group}] pages {[p+1 for p in pages]}, {len(text):,} chars")
+            suffix = " + image(s)" if group == "fx_rate" else ""
+            print(f"  [{group}] pages {[p+1 for p in pages]}, {len(text):,} chars{suffix}")
             # One failed call used to cost its whole statement silently: RCCC Q2 2023 lost
             # the balance sheet, cash flow and share groups -- eight fields -- on a
             # fallback model, kept the income statement, and reached the CSV as an
             # ordinary "partial" row with nothing saying a call had failed. The call is
             # retried once, and a group that still fails is recorded as such.
             part, error = None, None
-            from_images = bool(pages) and mode == "markdown" and \
+            from_images = bool(pages) and mode == "markdown" and group != "fx_rate" and \
                 all(n in ocr_pages for n in pages) and \
                 os.getenv("GROUP_IMAGE_FALLBACK", "false").lower() in ("1", "true", "yes")
             if from_images:
                 print(f"    every page of this group needed OCR; reading its images")
             for attempt in range(2):
                 try:
-                    part = (extract_group_from_images(pdf_path, pages, provider, prompt,
-                                                      usage=usage) if from_images else
-                            extract_from_text(text, provider, prompt=prompt, usage=usage))
+                    if group == "fx_rate":
+                        part = extract_group_with_images_and_text(
+                            pdf_path, pages, text, provider, prompt, usage=usage)
+                    elif from_images:
+                        part = extract_group_from_images(pdf_path, pages, provider, prompt,
+                                                         usage=usage)
+                    else:
+                        part = extract_from_text(text, provider, prompt=prompt, usage=usage)
                     break
                 except LLMUnavailable as e:
                     # The provider itself is gone: hand the whole document over, as
@@ -914,8 +1044,12 @@ def extract_from_pdf(pdf_path: str, page_numbers: Optional[list] = None,
                 continue
             before = _filled(merged)
             merge_group(merged, part, group)
+            if group == "fx_rate":
+                merged._fx_rate_asked = True
+                if pages:
+                    merged.fx_rate_page = pages[0] + 1
             print(f"    +{_filled(merged)-before} field(s)")
-            if mode == "markdown" and not from_images:
+            if mode == "markdown" and not from_images and group != "fx_rate":
                 _retry_missing_from_text(merged, fields, pages, page_texts, provider, group,
                                          "the markdown", usage)
 
@@ -924,6 +1058,9 @@ def extract_from_pdf(pdf_path: str, page_numbers: Optional[list] = None,
         # A Claude Code provider records every prompt it has no answer for and the group
         # loop carries on, so one round asks for every group at once; the filing then
         # stops here rather than becoming a partial row.
+        raise_if_pending(provider)
+
+        _maybe_extract_dynamic_fx(merged, pdf_path, page_numbers, provider, usage=usage)
         raise_if_pending(provider)
 
         _apply_current_table_guard(merged, page_texts, groups)
@@ -1012,8 +1149,40 @@ def _retry_missing_from_text(merged, fields, pages, page_texts, provider, group,
     print(f"    +{_filled(merged) - before} field(s) from text")
 
 
+def _maybe_extract_dynamic_fx(merged, pdf_path: str, statement_pages: list,
+                              provider, usage=None) -> None:
+    """Ask the AI agent for FX rate when USD was only discovered after reading statements."""
+    if str(getattr(merged, "currency", "") or "").upper() != "USD":
+        return
+    if getattr(merged, "_fx_rate_asked", False):
+        return
+    from page_select import find_fx_note_pages
+    from pdftext import page_texts as read_all_pages
+
+    layer = read_all_pages(pdf_path, use_ocr=False)
+    fx_pages = find_fx_note_pages(layer, exclude_pages=statement_pages)
+    if not fx_pages:
+        layer = read_all_pages(pdf_path)
+        fx_pages = find_fx_note_pages(layer, exclude_pages=statement_pages)
+    if not fx_pages:
+        merged._fx_rate_asked = True
+        return
+
+    fx_texts = {n: layer.get(n, "") for n in fx_pages}
+    text = build_document_text(fx_texts, condense=False)
+    fields = _asked_fields("fx_rate", pdf_path) or list(FX_FIELDS)
+    prompt = _focus_prompt(fields, "fx_rate")
+    print(f"  [fx_rate] pages {[p+1 for p in fx_pages]}, {len(text):,} chars + image(s)")
+    part = extract_group_with_images_and_text(pdf_path, fx_pages, text, provider, prompt,
+                                              usage=usage)
+    if part is not None:
+        merge_group(merged, part, "fx_rate")
+    merged._fx_rate_asked = True
+    merged.fx_rate_page = fx_pages[0] + 1
+
+
 def _extract_from_images(pdf_path, page_numbers, config, provider, page_texts=None,
-                         share_pages=None, bank_pages=None, usage=None):
+                         share_pages=None, bank_pages=None, fx_pages=None, usage=None):
     """Vision path: one call per statement, showing all of that statement's pages.
 
     Sending pages one at a time was necessary when every page cost a separate
@@ -1026,13 +1195,14 @@ def _extract_from_images(pdf_path, page_numbers, config, provider, page_texts=No
     dpi = int(os.getenv("IMAGE_DPI", "150"))
     split = os.getenv("SPLIT_BY_STATEMENT", "true").lower() in ("1", "true", "yes")
 
-    groups = group_pages(page_texts, share_pages, bank_pages) if (split and page_texts) else {}
+    groups = (group_pages(page_texts, share_pages, bank_pages, fx_pages)
+              if (split and page_texts) else {})
     if not groups:
         groups = {"all": list(page_numbers)}
 
     merged = FinancialStatementExtraction()
     for group, pages in groups.items():
-        if PIPELINE_GROUP_FIELDS.get(group) == []:
+        if _asked_fields(group, pdf_path) == []:
             continue
         images = []
         for n in pages:
@@ -1044,13 +1214,19 @@ def _extract_from_images(pdf_path, page_numbers, config, provider, page_texts=No
         if not images:
             continue
 
-        fields = PIPELINE_GROUP_FIELDS.get(group)
-        prompt = _focus_prompt(fields) if fields else EXTRACTION_PROMPT
+        fields = _asked_fields(group, pdf_path)
+        prompt = _focus_prompt(fields, group) if fields else EXTRACTION_PROMPT
+        user = prompt
+        if group == "fx_rate" and page_texts:
+            fx_text = build_document_text({n: page_texts[n] for n in pages if n in page_texts},
+                                          condense=False)
+            if fx_text:
+                user = f"{prompt}\n\nDOCUMENT:\n{fx_text}"
         kb = sum(len(i) for i in images) / 1024
         print(f"  [{group}] pages {[p+1 for p in pages]}, {len(images)} image(s), {kb:,.0f} KB")
 
         try:
-            raw = provider.complete(SYSTEM_PROMPT, prompt, images=images, usage=usage)
+            raw = provider.complete(SYSTEM_PROMPT, user, images=images, usage=usage)
             data = parse_json(raw)
             data.pop("evidence", None)
             part = FinancialStatementExtraction.from_dict(_coerce_numbers(data))
@@ -1067,10 +1243,19 @@ def _extract_from_images(pdf_path, page_numbers, config, provider, page_texts=No
 
         before = _filled(merged)
         merge_group(merged, part, group)
+        if group == "fx_rate":
+            merged._fx_rate_asked = True
+            if pages:
+                merged.fx_rate_page = pages[0] + 1
         print(f"    +{_filled(merged) - before} field(s)")
 
-        _retry_missing_from_text(merged, fields, pages, page_texts, provider, group,
-                                 "the image", usage)
+        if group != "fx_rate":
+            _retry_missing_from_text(merged, fields, pages, page_texts, provider, group,
+                                     "the image", usage)
+
+    raise_if_pending(provider)
+    _maybe_extract_dynamic_fx(merged, pdf_path, page_numbers, provider, usage=usage)
+    raise_if_pending(provider)
 
     _apply_current_table_guard(merged, page_texts, groups)
     _apply_treasury_date_guard(merged, page_texts, groups)

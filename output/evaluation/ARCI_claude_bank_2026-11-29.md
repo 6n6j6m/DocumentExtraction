@@ -1,0 +1,8 @@
+# Evaluasi ARCI -- 2026-11-29
+
+- Ground truth: 10/10 sel cocok (100.00%)
+- Terisi: 10/10 sel; status: {'correct': 10}
+
+## Perlu diputuskan (0)
+
+Tidak ada.

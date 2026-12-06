@@ -10,6 +10,11 @@ Prints every cell that changed and refuses if anything else changed.
     python scripts/apply_label_corrections.py --akra-scale [--apply]   # AKRA thousands fix only
     python scripts/apply_label_corrections.py --apex-shift [--apply]   # APEX one-column shift
     python scripts/apply_label_corrections.py --trin-shares [--apply]  # TRIN outstanding shares
+    python scripts/apply_label_corrections.py --akra-revenue [--apply]  # AKRA 2026 total revenue
+    python scripts/apply_label_corrections.py --filing-fx [--apply]     # MEDC/APEX: filing's own FX rate
+    python scripts/apply_label_corrections.py --eval-fixes [--apply]    # 28 cells from the 25-ticker eval
+    python scripts/apply_label_corrections.py --enrg-bank-only [--apply] # ENRG utang_bank, bank lenders only
+    python scripts/apply_label_corrections.py --trin-bank-only [--apply] # TRIN utang_bank, bank lenders only
 """
 import os
 import re
@@ -97,6 +102,35 @@ APEX_SHIFT = {'APEX': {'B4': None, 'B5': None, 'B6': None, 'B7': None, 'B8': Non
 TRIN_SHARES = {'TRIN': {'P13': 4205476, 'D13': 4424040}}
 
 
+# AKRA Q1 and Q2 2026 pendapatan (D11, C11), approved 2026-11-30: the label held the
+# contract-revenue line; the filing prints "Total Pendapatan" (contracts + rental), p7.
+AKRA_REVENUE = {'AKRA': {'D11': 12940865115000, 'C11': 30842848616000}}
+
+
+# MEDC and APEX money rows (4-12) re-converted at the filing's own USD/IDR rate instead of
+# Bank Indonesia's middle rate (user decision 2026-12-02, CP64). Each new value is the
+# label's own USD figure (old / BI rate, an integer in every cell) x the filing's rate.
+FILING_FX = {"MEDC": {"T4": 99944809257142, "T5": 22705031014286, "T6": 5379280542857, "T7": 81467026371428, "T8": 3795186657143, "T9": 16092573857143, "T10": 1286276500000, "T11": 6990582857143, "T12": 2943543385714, "P4": 103553415590909, "P5": 25250902924242, "P6": 8287952060606, "P7": 75499566318182, "P8": 4598075954545, "P9": 25154008181818, "P10": 1243269227273, "P11": 8455949015152, "P12": 2226368742424, "L4": 120192428126984, "L5": 26183941047619, "L6": 6380177079365, "L7": 86691506492063, "L8": 3502813380952, "L9": 30274988888889, "L10": 1153318142857, "L11": 8831744904762, "L12": 3391083968254, "H4": 134795981183333, "H5": 34669730433333, "H6": 13585257183333, "H7": 95806491433333, "H8": 3769176716667, "H9": 35131773783333, "H10": 293745683333, "H11": 9341168766667, "H12": 3508513450000, "D4": 140218282830508, "D5": 26926715644068, "D6": 9049160203390, "D7": 99433706101695, "D8": 3511628118644, "D9": 37226603355932, "D10": 1142143627119, "D11": 11327285983051, "D12": 4626339949153, "S4": 104113264537313, "S5": 23979119701493, "S6": 5540264701493, "S7": 81926992716418, "S8": 6065110298507, "S9": 19525518641791, "S10": 4031443686567, "S11": 17125467597015, "S12": 5555564865672, "O4": 99455882119403, "O5": 24081006731343, "O6": 6957287507463, "O7": 71520221985075, "O8": 6204193014925, "O9": 24894668298507, "O10": 1783034761194, "O11": 16659793044776, "O12": 2672542492537, "K4": 122975544688525, "K5": 26267880639344, "K6": 9572206295082, "K7": 87191756262295, "K8": 2527673770492, "K9": 32444708081967, "K10": 3295017377049, "K11": 19104401983607, "K12": 9729780967213, "G4": 130214754645161, "G5": 33943534403226, "G6": 13294956048387, "G7": 93042604612903, "G8": 2147540725806, "G9": 33406408161290, "G10": 599810596774, "G11": 18361129467742, "G12": 6425005951613, "R4": 104131858469697, "R5": 24037987954545, "R6": 7980302075758, "R7": 79280040303030, "R8": 5040885151515, "R9": 21961787363636, "R10": 6074682409091, "R11": 27390591454545, "R12": 10519553924242, "N4": 106770636859375, "N5": 25832237125000, "N6": 8238175468750, "N7": 75590985015625, "N8": 4422186859375, "N9": 27951097015625, "N10": 3787032281250, "N11": 26090790281250, "N12": 8599597968750, "J4": 116396145681818, "J5": 24779770893939, "J6": 9188664924242, "J7": 82367356060606, "J8": 2564311212121, "J9": 30899808075758, "J10": 4140502090909, "J11": 27016068984848, "J12": 13505041030303, "F4": 140385952883333, "F5": 31003689066667, "F6": 11609763683333, "F7": 100641217433333, "F8": 3420989100000, "F9": 36288464750000, "F10": 1427474650000, "F11": 29283628633333, "F12": 11102219466667, "Q4": 108311028531250, "Q5": 27365567171875, "Q6": 9374978031250, "Q7": 81006039078125, "Q8": 5031145750000, "Q9": 24332187656250, "Q10": 8295041796875, "Q11": 36128556281250, "Q12": 17444340750000, "M4": 114897173369231, "M5": 23794596600000, "M6": 5445368507692, "M7": 83703388876923, "M8": 4680144923077, "M9": 28131435353846, "M10": 5087311707692, "M11": 34605193507692, "M12": 11126552969231, "I4": 127853070403226, "I5": 29306068548387, "I6": 10274587870968, "I7": 89933206387097, "I8": 3503125354839, "I9": 34173002435484, "I10": 5925133354839, "I11": 38696621854839, "I12": 19670025951613, "E4": 139377717750000, "E5": 27172106233333, "E6": 9485108683333, "E7": 100042525983333, "E8": 3322968333333, "E9": 35889783033333, "E10": 1682066633333, "E11": 39917266150000, "E12": 15104802833333}, "APEX": {"H4": 4037892165889, "H5": 1085167908679, "H6": 277102570029, "H7": 2945395534171, "H8": 84086384606, "H9": 1092496747805, "H10": 7254577103, "H11": 379426782134, "H12": 127992819029, "D4": 4448595555708, "D5": 1277211035831, "D6": 511772499365, "D7": 3252484808892, "D8": 86231445471, "D9": 1196110899877, "D10": 18650646235, "D11": 337868145840, "D12": 116967210739, "I4": 4054923275128, "I5": 1146823751318, "I6": 192189338201, "I7": 2999186745400, "I8": 81912908154, "I9": 1055736626659, "I10": 8769386132, "I11": 1366436772959, "I12": 166460081260, "E4": 4403590522776, "E5": 1199259967163, "E6": 451607819063, "E7": 3245306008659, "E8": 85073976561, "E9": 1158284665125, "E10": 68095570511, "E11": 1413409178700, "E12": 514228557356}}
+
+
+# Label errors found by the 25-ticker evaluation, each checked against the filing and
+# approved by the user on 2026-12-06 (CP66). Value = the pipeline's figure for the cell.
+EVAL_FIXES = {'ELSA': {'S4': 8301303000000, 'S5': 4812716000000, 'S6': 1252651000000, 'S7': 4269918000000, 'S8': 177832000000, 'S9': 4029775000000, 'Q10': 378065000000, 'Q11': 12305690000000, 'M10': 503129000000, 'M11': 12564391000000, 'I10': 713668000000, 'I11': 13393013000000}, 'PGAS': {'O8': 242557620000, 'O12': 5258345295000, 'C11': 35882585966563, 'N12': 7777075320416, 'B11': 53974538983878, 'M6': 19217412438398, 'M8': 652759839270, 'I6': 22348077422834, 'E6': 22342737098880}, 'ITMG': {'O13': 1129925000}, 'ESSA': {'R8': 1226211569839}, 'RCCC': {'N13': 750000000}, 'TRIN': {'R13': 4205476}, 'ENRG': {'S8': 277339615232}, 'MEDC': {'T8': 3793919585714, 'R8': 4984128030303}}
+
+
+# ENRG utang_bank, bank lenders only (user rule 2026-12-06: "semua utang itu harus berasal
+# dari bank"). Value = bank-only USD from the loan notes x the rate the label already used.
+# S8 supersedes the CP66 --eval-fixes value (277.339.615.232, which counted Monclare).
+ENRG_BANK_ONLY = {'ENRG': {'T8': 122625090000, 'S8': 140313600000, 'R8': 169813462500, 'Q8': 181693050000, 'P8': 216644277000, 'O8': 258702642000, 'N8': 311304063000, 'K8': 910929703081, 'J8': 696087005742, 'I8': 988170054340, 'H8': 982676139016, 'G8': 998895512244, 'F8': 1305510640320, 'E8': 1163284287942, 'D8': 927897599128, 'C8': 842456204352, 'B8': 741337620000}}
+
+
+# TRIN utang_bank, bank lenders only (same user rule; reverses CP15, which counted the
+# combined "Utang bank dan lembaga keuangan non-bank" current portion). Value = old label
+# minus the printed non-bank current-portion rows (Clipan Finance, Sahabat Finansial
+# Keluarga / Honest Financial Technologies), x 1000.
+TRIN_BANK_ONLY = {'TRIN': {'S8': 215280178000, 'R8': 442974914000, 'Q8': 294631201000, 'P8': 515142070000, 'O8': 527448630000, 'N8': 553228721000, 'M8': 550772081000, 'L8': 559701006000, 'K8': 552101656000, 'J8': 551086216000, 'I8': 550564199000, 'H8': 552820813000, 'G8': 549939206000, 'F8': 35834381000, 'E8': 36106296000, 'D8': 559533588000, 'C8': 563994339000, 'B8': 561487461000}}
+
+
 def main(apply: bool) -> int:
     if "--akra-scale" in sys.argv:
         # Its own batch: the earlier ones are already in the workbooks and logged.
@@ -105,6 +139,16 @@ def main(apply: bool) -> int:
         edits = {k: dict(v) for k, v in APEX_SHIFT.items()}
     elif "--trin-shares" in sys.argv:
         edits = {k: dict(v) for k, v in TRIN_SHARES.items()}
+    elif "--filing-fx" in sys.argv:
+        edits = {k: dict(v) for k, v in FILING_FX.items()}
+    elif "--eval-fixes" in sys.argv:
+        edits = {k: dict(v) for k, v in EVAL_FIXES.items()}
+    elif "--enrg-bank-only" in sys.argv:
+        edits = {k: dict(v) for k, v in ENRG_BANK_ONLY.items()}
+    elif "--trin-bank-only" in sys.argv:
+        edits = {k: dict(v) for k, v in TRIN_BANK_ONLY.items()}
+    elif "--akra-revenue" in sys.argv:
+        edits = {k: dict(v) for k, v in AKRA_REVENUE.items()}
     else:
         edits = {k: dict(v) for k, v in EDITS.items()}
     if "--batch3" in sys.argv:
@@ -188,7 +232,22 @@ def main(apply: bool) -> int:
                              if "--apex-shift" in sys.argv else ()) + (
                              (("label_corrections_2026-11-10_trin_shares.md",
                                "TRIN total_share outstanding"),)
-                             if "--trin-shares" in sys.argv else ()):
+                             if "--trin-shares" in sys.argv else ()) + (
+                             (("label_corrections_2026-11-30_akra_revenue.md",
+                               "AKRA Q1 and Q2 2026 total revenue"),)
+                             if "--akra-revenue" in sys.argv else ()) + (
+                             (("label_corrections_2026-12-02_filing_fx.md",
+                               "MEDC and APEX at the filing's own FX rate"),)
+                             if "--filing-fx" in sys.argv else ()) + (
+                             (("label_corrections_2026-12-06_eval_fixes.md",
+                               "Label errors found by the 25-ticker evaluation"),)
+                             if "--eval-fixes" in sys.argv else ()) + (
+                             (("label_corrections_2026-12-06_enrg_bank_only.md",
+                               "ENRG utang_bank from bank lenders only"),)
+                             if "--enrg-bank-only" in sys.argv else ()) + (
+                             (("label_corrections_2026-12-06_trin_bank_only.md",
+                               "TRIN utang_bank from bank lenders only"),)
+                             if "--trin-bank-only" in sys.argv else ()):
             if marker not in log.read_text():
                 with log.open("a", encoding="utf-8") as handle:
                     handle.write(Path(__file__).with_name(name).read_text())

@@ -59,12 +59,15 @@ class PageSelection:
     matched_pages: list[int]      # Which pages had keyword matches
     share_capital_pages: list[int] = None   # the shareholder table total_share is read from
     bank_loan_pages: list[int] = None       # lender breakdown when statement combines lenders
+    fx_rate_pages: list[int] = None         # foreign-currency note pages for USD filings
 
     def __post_init__(self):
         if self.share_capital_pages is None:
             self.share_capital_pages = []
         if self.bank_loan_pages is None:
             self.bank_loan_pages = []
+        if self.fx_rate_pages is None:
+            self.fx_rate_pages = []
 
 
 # Where the issued share count is disclosed varies by issuer, and it is the one
@@ -153,42 +156,141 @@ def total_row_count(line: str):
     return None
 _SHAREHOLDER_PAGE_RE = re.compile(r"pemegang\s+saham|shareholders?\b", re.I)
 
-# Some issuers put bank and non-bank financial-institution loans in one balance-sheet
-# line, then split them by lender in the debt note. The statement row is already valid
-# for `utang_bank`; select the note as additional evidence for its current portion.
+# utang_bank counts bank lenders only (user rule 2026-12-06). Some balance-sheet rows do
+# not say who the lender is: a combined bank / non-bank financial-institution row
+# (TRIN), or a bare "Pinjaman" / "Pinjaman jangka pendek" (ENRG, APEX). The loan note
+# names the lenders, so select it whenever the statement has such a row.
 _MIXED_BANK_ROW_RE = re.compile(
     r"utang\s+bank\s+dan\s+lembaga[\s\S]{0,100}non\s*[-–]?\s*bank|"
-    r"bank\s+loans?\s+and\s+non\s*[-–]?\s*bank\s+financial\s+institutions?\s+loans?",
-    re.I)
+    r"bank\s+loans?\s+and\s+non\s*[-–]?\s*bank\s+financial\s+institutions?\s+loans?|"
+    # A row that starts with "Pinjaman" and does not name a bank, a direction ("kepada"
+    # is a loan given) or a non-bank counterparty, followed on the line by an amount.
+    r"^[ \t]*pinjaman(?:\s+jangka\s+pendek)?(?![^\n]*\b(?:bank|kepada|dari|berelasi|"
+    r"pemegang|karyawan|pegawai)\b)[^\n]*\d{1,3}(?:[.,]\d{3}){2,}",
+    re.I | re.M)
 _BANK_NOTE_TITLE_RE = re.compile(
     r"^\s*\d{1,2}\.\s*(?:utang\s+bank\s+dan\s+lembaga\s+keuangan\s+non|"
-    r"bank\s+loans?\s+and\s+non\s*[-–]?\s*bank\s+financial)", re.I | re.M)
+    r"bank\s+loans?\s+and\s+non\s*[-–]?\s*bank\s+financial|"
+    r"pinjaman(?:\s+jangka\s+(?:pendek|panjang))?(?=\s*(?:\(|$|\s{2,})))", re.I | re.M)
 _CURRENT_PORTION_RE = re.compile(r"bagian\s+lancar|current\s+portion", re.I)
 
 
-def find_bank_loan_note_pages(page_texts, *, mixed_row_present: bool = True) -> list:
-    """Find the first debt-note page and its current-portion continuation, if any.
+def find_bank_loan_note_pages(page_texts, *, mixed_row_present: bool = True,
+                              max_notes: int = 2) -> list:
+    """Find the first page of each loan note, plus its current-portion continuation.
 
-    This is narrowly gated by a combined bank/non-bank financial-institution row. In
-    the note, the first page usually has the lender table and the next page carries the
-    current-portion breakdown. Narrative references to collateral or bank loans do not
-    match the numbered note-title pattern.
+    Gated by a statement row that does not name its lender. In each note the first page
+    usually has the lender table and the next page may carry the current-portion
+    breakdown. A filing can split loans over two notes (ENRG: short-term note 20,
+    long-term note 26), so every distinct note number is taken, at most `max_notes`.
+    Narrative references to collateral or bank loans do not match the numbered
+    note-title pattern; the note's "(lanjutan)" pages repeat its number and are skipped.
     """
     if not mixed_row_present:
         return []
     items = (sorted(page_texts.items()) if isinstance(page_texts, dict)
              else list(enumerate(page_texts)))
     texts = {int(n): (text or "") for n, text in items}
+    pages, seen = [], set()
     for n in sorted(texts):
-        if not _BANK_NOTE_TITLE_RE.search(texts[n]):
+        match = _BANK_NOTE_TITLE_RE.search(texts[n])
+        if not match:
             continue
-        pages = [n]
+        number = re.match(r"\s*(\d+)", match.group(0)).group(1)
+        if number in seen:
+            continue
+        seen.add(number)
+        pages.append(n)
         next_text = texts.get(n + 1, "")
         if _CURRENT_PORTION_RE.search(next_text) and re.search(r"\bbank\b", next_text, re.I):
             pages.append(n + 1)
-        elif _CURRENT_PORTION_RE.search(texts[n]) and re.search(r"\bbank\b", texts[n], re.I):
-            pass
-        return pages
+        if len(seen) >= max_notes:
+            break
+    return pages
+
+
+# Foreign-currency note page selection for USD filings. The AI agent reads both text
+# and rendered page image(s) of these 1-2 pages to extract the disclosed USD/IDR rate.
+_FX_DISCLOSURE_RE = re.compile(
+    r"kurs\s+(?:penutup|tengah|yang\s+digunakan|konversi|mata\s+uang\s+asing)|"
+    r"nilai\s+tukar\s+(?:yang\s+digunakan|mata\s+uang|utama|penutup)|"
+    r"exchange\s+rates?\s+(?:used|applied|prevailing|at\s+the)|"
+    r"closing\s+(?:exchange\s+)?rates?|"
+    r"transaksi\s+dan\s+saldo\s+dalam\s+mata\s+uang\s+asing|"
+    r"foreign\s+currency\s+transactions?\s+and\s+balances?", re.I)
+_FX_POLICY_BI_RE = re.compile(r"bank\s+indonesia|kurs\s+tengah|middle\s+rate", re.I)
+_FX_RUPIAH_RE = re.compile(r"\b(?:rupiah|Rp|IDR)\b", re.I)
+_FX_RATE_NUMBER_RE = re.compile(r"(?<![\d.,])(?:\d{1,2}[.,]\d{3}(?:[.,]\d{1,4})?|\d*[.,]\d{2,6})(?![\d])")
+
+
+def _page_has_fx_rate_line(text: str) -> bool:
+    """True when a page carries a line that looks like a USD/IDR exchange-rate quote."""
+    from normalize import _rate_from_direct_quote, _rate_from_line
+
+    for line in (text or "").split("\n"):
+        if _rate_from_line(line) or _rate_from_direct_quote(line):
+            return True
+        if _FX_RUPIAH_RE.search(line) and _FX_RATE_NUMBER_RE.search(line):
+            if re.search(r"(?:dolar|dollar|US\s?\$|AS\s?\$|\bUSD\b|\b(?:1|10|100|1000)[.,]000\b)", line, re.I):
+                return True
+    return False
+
+
+def _page_has_exact_fx_line(text: str) -> bool:
+    from normalize import _rate_from_direct_quote, _rate_from_line
+
+    for line in (text or "").split("\n"):
+        if _rate_from_line(line) or _rate_from_direct_quote(line):
+            return True
+    return False
+
+
+def find_fx_note_pages(page_texts, *, exclude_pages=None, limit: int = 2) -> list:
+    """Locate 1-2 candidate pages disclosing the period-end USD/IDR exchange rate.
+
+    Priority:
+      1. Page with a foreign-currency disclosure heading (or immediately following one)
+         AND a Rupiah exchange-rate line.
+      2. Any non-excluded page with an exact disclosed rate line (`_rate_from_line` /
+         `_rate_from_direct_quote`).
+      3. Policy page mentioning foreign-currency translation + Bank Indonesia middle rate
+         (e.g. ESSA/APEX, which disclose no numeric rate so the agent can confirm null).
+    """
+    excluded = set(exclude_pages or ())
+    items = (sorted(page_texts.items()) if isinstance(page_texts, dict)
+             else list(enumerate(page_texts)))
+    texts = {int(n): (text or "") for n, text in items}
+    ordered = [n for n in sorted(texts) if n not in excluded]
+
+    # Tier 1: disclosure heading + rate line (same page or heading on n-1, table on n).
+    for n in ordered:
+        text = texts[n]
+        has_heading = bool(_FX_DISCLOSURE_RE.search(text))
+        prev_heading = (n - 1) in texts and (n - 1) not in excluded and bool(_FX_DISCLOSURE_RE.search(texts[n - 1]))
+        if (has_heading or prev_heading) and _page_has_fx_rate_line(text):
+            pages = [n]
+            if not has_heading and prev_heading and len(pages) < limit:
+                pages.insert(0, n - 1)
+            elif (n + 1) in texts and (n + 1) not in excluded and len(pages) < limit:
+                if _page_has_fx_rate_line(texts[n + 1]):
+                    pages.append(n + 1)
+            return sorted(pages)[:limit]
+
+    # Tier 2: exact rate line anywhere outside excluded primary statements.
+    for n in ordered:
+        if _page_has_exact_fx_line(texts[n]):
+            pages = [n]
+            if (n - 1) in texts and (n - 1) not in excluded and len(pages) < limit:
+                if _FX_DISCLOSURE_RE.search(texts[n - 1]):
+                    pages.insert(0, n - 1)
+            return sorted(pages)[:limit]
+
+    # Tier 3: foreign-currency policy page mentioning Bank Indonesia / middle rate.
+    for n in ordered:
+        text = texts[n]
+        if _FX_DISCLOSURE_RE.search(text) and _FX_POLICY_BI_RE.search(text):
+            return [n]
+
     return []
 
 
@@ -478,12 +580,14 @@ def select_statement_pages(pdf_path: str, *,
     # a shredded layer (JPFA, GTRA, TOTL) or one made of glyph ids (EMAS Q3 2025) -- are
     # the unreadable pages OCR'd to look again.
     layer = page_texts(pdf_path, use_ocr=False)
+    layer_ocrd = False
     if selection.method == "keyword_match":
         selection.pages = sorted(set(selection.pages) |
                                  set(_untitled_cash_flow_after(selection.pages, texts, layer)))
     tables = find_shareholder_table_pages(layer, limit=1)
     if not tables:
         layer = page_texts(pdf_path)
+        layer_ocrd = True
         tables = find_shareholder_table_pages(layer, limit=1)
     if tables:
         selection.share_capital_pages = shareholder_note_pages(layer, tables[0])
@@ -497,6 +601,23 @@ def select_statement_pages(pdf_path: str, *,
             layer, mixed_row_present=True)
         if selection.bank_loan_pages:
             selection.pages = sorted(set(selection.pages) | set(selection.bank_loan_pages))
+
+    from normalize import detect_currency
+    stmt_text = "\n".join(layer.get(n, "") or "" for n in statement_pages)
+    detected_currency = detect_currency(stmt_text)
+    if detected_currency is None and not layer_ocrd and statement_pages:
+        stmt_ocrd = page_texts(pdf_path, statement_pages)
+        detected_currency = detect_currency(
+            "\n".join(stmt_ocrd.get(n, "") or "" for n in statement_pages))
+    if detected_currency == "USD":
+        fx_pages = find_fx_note_pages(layer, exclude_pages=statement_pages)
+        if not fx_pages and not layer_ocrd:
+            layer = page_texts(pdf_path)
+            layer_ocrd = True
+            fx_pages = find_fx_note_pages(layer, exclude_pages=statement_pages)
+        if fx_pages:
+            selection.fx_rate_pages = fx_pages
+            selection.pages = sorted(set(selection.pages) | set(fx_pages))
     return selection
 
 

@@ -916,21 +916,17 @@ def test_a_rate_derived_from_a_translated_amount_gives_way_to_bis(tmp_path, monk
     assert normalize.fx_for_filing("x.pdf", "2025-06-30", table) == (pair, None)
 
 
-def test_a_coarse_disclosed_rate_is_sharpened_only_inside_its_own_rounding(
+def test_a_disclosed_rate_is_never_replaced_by_bi_even_when_coarse(
         tmp_path, monkeypatch):
-    """MEDC's 0,000060 means 16,529-16,807. BI's 16,588 lies inside, so both say the same
-    rate and BI's says it exactly. A precise disclosed rate is never replaced."""
+    """MEDC's 0,000060 is coarse, but the filing's own rate is the convention (CP64)."""
     import normalize
     table = _bi_table(tmp_path)
     coarse = normalize.FxRate(idr_per_usd=1 / 0.00006, source="disclosed_rate_table",
                               page=36, evidence="Rupiah/AS$1 0,000060", decimals=6,
                               quoted_value=0.00006)
     monkeypatch.setattr(normalize, "extract_fx_rate", lambda pdf: coarse)
-    fx, note = normalize.fx_for_filing("x.pdf", "2025-03-31", table)
-    assert fx.idr_per_usd == 16588.0
-    assert fx.source == "bi_middle_rate_within_filing_rounding" and fx.page == 36
-    assert "16,529-16,807" in note
-    # BI outside the quote's rounding: the filing's own figure stands.
+    assert normalize.fx_for_filing("x.pdf", "2025-03-31", table) == (coarse, None)
+    # Any other coarse quote: the filing's own figure stands.
     off = normalize.FxRate(idr_per_usd=1 / 0.000070, source="disclosed_rate_table",
                            page=38, evidence="Rupiah/AS$1 0,000070", decimals=6,
                            quoted_value=0.00007)
@@ -1264,6 +1260,14 @@ def test_mixed_bank_loan_note_is_selected_and_kept_as_its_own_group():
             "PT Bank Pan Indonesia (524.205.898)\nSub-total (672.925.827)",
     }
     assert find_bank_loan_note_pages(pages) == [70, 71]
+    # ENRG: a bare "Pinjaman" row selects both loan notes, not only the first
+    enrg = {4: "Pinjaman 3y,26,28 27.187.500 1.234.567\n",
+            71: "20. PINJAMAN JANGKA PENDEK    20. SHORT-TERM LOAN\nDeutsche Bank AG",
+            72: "(lanjutan)", 74: "26. PINJAMAN JANGKA PANJANG   26. LONG-TERM LOANS\n"}
+    from page_select import _MIXED_BANK_ROW_RE
+    assert _MIXED_BANK_ROW_RE.search(enrg[4])
+    assert not _MIXED_BANK_ROW_RE.search("Pinjaman kepada pihak ketiga 3j,9 45.518.000 2.000.000")
+    assert find_bank_loan_note_pages(enrg) == [71, 74]
     assert find_bank_loan_note_pages(pages, mixed_row_present=False) == []
     groups = group_pages({4: pages[4], 70: pages[70], 71: pages[71]}, [], [70, 71])
     assert groups == {"balance_sheet": [4], "bank_note": [70, 71]}
@@ -1286,6 +1290,17 @@ def test_bank_note_components_sum_only_after_each_amount_is_grounded():
     assert scores["utang_bank"].confidence >= 0.55
 
 
+def test_a_consumer_finance_row_is_not_bank_debt():
+    """ARCI Q3 2025's real rows: consumer financing sits beside the bank loan."""
+    import validate
+    text = ("Utang bank 66.000.000 18.000.000 Bank loans\n"
+            "Utang pembiayaan konsumen 1.831.803 346.266 Consumer finance loans\n"
+            "Utang Bank dan Lembaga Keuangan Non-Bank 359.124.216\n")
+    assert validate._non_bank_only(text, 1_831_803)
+    assert not validate._non_bank_only(text, 66_000_000)
+    assert not validate._non_bank_only(text, 359_124_216)
+
+
 def test_combined_bank_and_nonbank_financial_institution_row_is_valid_debt():
     from validate import _bank_rows_by_section
     source = ("Bagian Liabilitas Jangka Panjang Jatuh Tempo dalam Satu Tahun\n"
@@ -1302,14 +1317,42 @@ def test_combined_bank_and_nonbank_financial_institution_row_is_valid_debt():
                 if issue.severity == "ERROR"]
 
 
-def test_printed_combined_current_total_wins_over_incomplete_note_components():
+def test_bank_lenders_from_the_note_replace_a_row_that_mixes_in_non_banks():
+    """TRIN Q1 2022: the sub-total 359.124.216 holds Clipan and Sahabat; only the bank
+    lenders count (user rule 2026-12-06)."""
     from extract import derive_fields
     e = F(utang_bank_jangka_pendek=0, utang_bank_bagian_lancar=359_124_216,
-          utang_bank_bagian_lancar_components=[200_000_000])
+          utang_bank_bagian_lancar_components=[1_384_825, 213_895_352])
     warnings = derive_fields(e)
-    assert e.utang_bank_bagian_lancar == 359_124_216
-    assert e.utang_bank == 359_124_216
-    assert any("keeping statement total" in w for w in warnings)
+    assert e.utang_bank_bagian_lancar == 215_280_177
+    assert e.utang_bank == 215_280_177
+    assert any("non-bank" in w for w in warnings)
+
+
+def test_a_bank_sum_above_the_statement_row_is_a_misread_and_the_row_stays():
+    from extract import derive_fields
+    e = F(utang_bank_jangka_pendek=0, utang_bank_bagian_lancar=100_000,
+          utang_bank_bagian_lancar_components=[90_000, 80_000])
+    warnings = derive_fields(e)
+    assert e.utang_bank_bagian_lancar == 100_000
+    assert any("keeping the row" in w for w in warnings)
+
+
+def test_a_generic_loan_row_keeps_only_its_bank_lenders_and_an_empty_list_is_nil():
+    """ENRG Q3 2024: short-term 15.256.200 = TIS Petroleum 8.433.333 + Deutsche Bank
+    6.822.866 (the note's rows are 1 off its total); no bank lender in the current
+    portion table."""
+    from extract import derive_fields
+    e = F(utang_bank_jangka_pendek=15_256_200, utang_bank_bagian_lancar=0,
+          utang_bank_jangka_pendek_components=[6_822_866],
+          utang_bank_bagian_lancar_components=[])
+    derive_fields(e)
+    assert e.utang_bank_jangka_pendek == 6_822_866
+    assert e.utang_bank_bagian_lancar == 0
+    assert e.utang_bank == 6_822_866
+    none = F(utang_bank_jangka_pendek=15_256_200, utang_bank_bagian_lancar=0)
+    derive_fields(none)
+    assert none.utang_bank == 15_256_200        # no note answer: the row stands
 
 
 def test_split_trin_headings_and_rows_repair_duplicate_or_long_term_component():

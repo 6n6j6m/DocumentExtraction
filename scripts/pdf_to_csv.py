@@ -55,6 +55,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from extract import (build_document_text, extract_from_pdf,  # noqa: E402
                      read_page_texts)
 from claudecode import AnswerPending, document  # noqa: E402
+from issuer_type import REASON, issuer_kind, not_applicable  # noqa: E402
 from llm import LLMError  # noqa: E402
 from normalize import detect_scale, fx_for_filing, to_idr  # noqa: E402
 from page_select import select_statement_pages  # noqa: E402
@@ -75,7 +76,7 @@ COLUMNS = (
     # total_share above is OUTSTANDING; the issued count and treasury shares it was
     # derived from are kept beside it so the adjustment can be seen, not just trusted.
     + ["saham_ditempatkan", "saham_treasuri"]
-    + ["status", "fields_filled", "abstained", "issues", "notes",
+    + ["status", "fields_filled", "not_applicable", "abstained", "issues", "notes",
        "missing_fields", "missing_not_abstained", "abstention_details",
        "fx_rate", "fx_source", "fx_page",
        "pages_selected", "model", "llm_calls", "tokens_in", "tokens_out", "seconds",
@@ -158,10 +159,11 @@ def extract_row(pdf: Path, as_printed: bool = False) -> dict:
         try:
             fx = None
             if str(result.currency or "").upper() == "USD":
-                # The filing's own rate, or Bank Indonesia's for the period end when it
-                # prints none (ESSA, APEX) -- said in the row either way.
+                # The filing's own rate (extracted by AI agent, or legacy regex), or Bank
+                # Indonesia's for the period end when it prints none (ESSA, APEX).
                 fx, fx_note = fx_for_filing(str(pdf),
-                                            period_end_of(pdf, result.period_end_date))
+                                            period_end_of(pdf, result.period_end_date),
+                                            extraction=result)
                 if fx_note:
                     notes.append(fx_note)
             converted = to_idr(result, fx=fx, pdf_path=str(pdf), document_text=document_text)
@@ -179,12 +181,20 @@ def extract_row(pdf: Path, as_printed: bool = False) -> dict:
     elif scale and result.reporting_scale and scale != result.reporting_scale:
         notes.append(f"model said scale {result.reporting_scale}, header says {scale}")
 
+    # Fields that do not exist for this kind of issuer (banks: total_aset_lancar,
+    # utang_bank, pendapatan -- user's decision 2026-11-17). Left blank, named in their
+    # own column, and neither missing nor abstained.
+    skipped = not_applicable(row["ticker"])
+    if skipped:
+        notes.append(f"{', '.join(skipped)}: {REASON[issuer_kind(row['ticker'])]}")
+    abstained = [name for name in abstained if name not in skipped]
     for field in FIELD_COLUMNS:
         # Blank, never 0: a zero here would be read as "the filing reports nothing owed".
-        row[field] = _cell(values.get(field))
+        row[field] = "" if field in skipped else _cell(values.get(field))
 
-    filled = sum(1 for field in FIELD_COLUMNS if row[field] != "")
-    missing = [field for field in FIELD_COLUMNS if row[field] == ""]
+    applicable = [field for field in FIELD_COLUMNS if field not in skipped]
+    filled = sum(1 for field in applicable if row[field] != "")
+    missing = [field for field in applicable if row[field] == ""]
     explicit_abstentions = set(abstained)
     abstention_details = {
         name: {
@@ -199,8 +209,9 @@ def extract_row(pdf: Path, as_printed: bool = False) -> dict:
         currency=result.currency or "",
         reporting_scale=scale,
         unit=unit,
-        status="ok" if filled == len(FIELD_COLUMNS) else "partial",
-        fields_filled=f"{filled}/{len(FIELD_COLUMNS)}",
+        status="ok" if filled == len(applicable) else "partial",
+        fields_filled=f"{filled}/{len(applicable)}",
+        not_applicable=" ".join(skipped),
         abstained=" ".join(sorted(abstained)),
         missing_fields=" ".join(missing),
         missing_not_abstained=" ".join(

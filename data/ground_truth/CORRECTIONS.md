@@ -420,3 +420,148 @@ Units unchanged (thousands of shares as printed; the TRIN unit decision of CP19 
 
 **Consequence if left:** book value per share and EPS for these two periods computed on
 the wrong share count; one correct extraction scored as wrong.
+
+---
+
+## AKRA Q1 and Q2 2026 total revenue (2026-11-30, approved by the user)
+
+**Found by:** the Claude run of 2026-11-30 (188/190), checked against the filings.
+
+**Cause:** the two labels held "Pendapatan dari kontrak dengan pelanggan"; the filings
+print "Total Pendapatan" (contracts + rental income), which the workbook uses in every
+other period from Q3 2023 and which the user chose as the convention (CP41).
+
+| Cell | Period / field | Was | Now | Evidence |
+|---|---|---:|---:|---|
+| `D11` | Q1 2026 pendapatan | 12.874.280.277.000 | **12.940.865.115.000** | Q1_2026_AKRA.pdf p7: "Total Pendapatan 12.940.865.115" (thousands); rental 66.584.838 |
+| `C11` | Q2 2026 pendapatan | 30.707.936.800.000 | **30.842.848.616.000** | Q2_2026_AKRA.pdf p7: "Total Pendapatan 30.842.848.616" (thousands); rental 134.911.816 |
+
+---
+
+## MEDC and APEX at the filing's own FX rate (2026-12-02, approved by the user)
+
+**Rule (user, CP64):** a USD filer is converted at the rate the filing itself prints; Bank
+Indonesia's middle rate is used only when the filing prints none. The earlier "sharpening"
+(CP37: a coarse filing quote replaced by BI's rate inside its rounding) is removed.
+
+**Change:** money rows 4-12, every cell whose period prints its own rate and whose label
+used BI's: MEDC 17 periods (153 cells; e.g. Q1 2025 rate 1/0,000060 = 16.666,67 instead of
+BI 16.588), APEX 4 periods (36 cells; Q4 2024, Q4 2025, Q1 2025, Q1 2026, e.g. "1 IDR
+0,0000619" = 16.155,09 instead of 16.162). New value = old / BI rate (the label's USD figure,
+an integer in every cell) x filing rate. MEDC Q2 2026 and APEX other periods differ from BI by
+<0,01% and are unchanged. Row 13 (total_share) untouched.
+---
+
+## Label errors found by the 25-ticker evaluation (2026-12-06, approved by the user)
+
+**Found by:** the Claude runs of 2026-11-29 to 2026-12-06 and the Antigravity run of
+2026-11-29, each disagreement checked against the filing (CP54-CP61, CP65). The user
+approved correcting all of them on 2026-12-06 ("koreksi semua labelnya"). Each new value
+is the pipeline's figure for that cell, converted to IDR the same way as the rest of the
+workbook (USD issuers at the filing's own rate, CP64).
+
+| Ticker | Cells | Period / field | Cause | Evidence |
+|---|---|---|---|---|
+| ELSA | `S4`-`S9` | Q2 2022 aset, aset lancar, kas, liabilitas, utang_bank, ekuitas | label held the 31 Dec 2021 comparative column | Q2_2022_ELSA.pdf p13-14 |
+| ELSA | `Q10`,`Q11`; `M10`,`M11`; `I10`,`I11` | Q4 2022 / 2023 / 2024 laba_bersih, pendapatan | label held the prior-year column | Q4_2022 p16; Q4_2024 p16 |
+| PGAS | `O8` | Q2 2023 utang_bank | label held total loans (p124); current portion 16.170.508 US$ | p7, p124 |
+| PGAS | `O12`, `N12` | Q2 / Q3 2023 kas operasi | comparative column | p13; p11 |
+| PGAS | `M6`, `I6`, `E6` | Q4 2023 / 2024 / 2025 kas | comparative column | p15, p24 |
+| PGAS | `M8` | Q4 2023 utang_bank | short-term 2.590.841 US$ left out | Q4_2023 p16 |
+| PGAS | `C11`, `B11` | Q2 / Q3 2026 pendapatan | comparative column | p11; p9 |
+| ITMG | `O13` | Q1 2023 total_share | 1.096.555.900 not printed; filing prints 1.129.925.000 | p8, p19, p102 |
+| ESSA | `R8` | Q3 2022 utang_bank | label added 21.000.000 US$ from the 31 Dec 2021 column | p5 |
+| RCCC | `N13` | Q2 2023 total_share | 787.500.000 not printed; filing prints 750.000.000 | p6, p11, p27 |
+| TRIN | `R13` | Q2 2022 total_share | label held issued 4.404.476; convention is outstanding (sub-total) 4.205.476 | p101 |
+| ENRG | `S8` | Q2 2022 utang_bank | label held total long-term loans 51.544.490 US$ (p74); other periods use the current portion 18.678.584 US$ | p5, p70 |
+| MEDC | `T8`, `R8` | Q1 / Q3 2022 utang_bank | label added loans from non-bank institutions (88.695; 3.745.970 US$); bank loans only | p6, p178 / p181 |
+
+Exact before/after values are printed by `scripts/apply_label_corrections.py --eval-fixes`.
+
+---
+
+## ENRG utang_bank from bank lenders only (2026-12-06, approved by the user)
+
+**Rule:** the user decided on 2026-12-06 that utang_bank holds only debt whose lender is a
+bank ("semua utang itu harus berasal dari bank namanya aja utang bank"), for every
+ticker. ENRG's short-term loan and current-portion rows mix banks with non-bank lenders
+(Monclare, TIS Petroleum, KCS1, Indies Special Opportunities), so 17 of 19 cells change.
+
+**Method:** bank-only USD = bank short-term loans + current portion of bank long-term
+loans, read lender by lender from the filing's short-term loan note and long-term loan
+note (`pdftotext -layout ~/FinancialReport/ENRG/Q*_ENRG.pdf`). New IDR = bank-only USD x
+the rate the old label already used (old IDR / old all-lender USD; an integer rate in
+every cell, which confirms the old USD figure).
+
+**Supersedes:** `S8` (Q2 2022) was set to 277.339.615.232 by the `--eval-fixes` batch
+(CP66), which still counted Monclare. Do not re-apply `--eval-fixes` to ENRG after this.
+
+| Cell | Period | Old USD (all lenders) | Bank-only USD | Rate | Excluded / basis |
+|---|---|---:|---:|---:|---|
+| `T8` | Q1 2022 | 11.202.603 | 8.505.000 | 14.418 | Deutsche Bank current portion; Monclare 2.697.603 excluded |
+| `S8` | Q2 2022 | 18.678.584 | 9.450.000 | 14.848 | Deutsche Bank; Monclare excluded |
+| `R8` | Q3 2022 | 19.920.550 | 11.137.500 | 15.247 | Deutsche Bank; Monclare excluded |
+| `Q8` | Q4 2022 | 18.760.524 | 11.550.000 | 15.731 | short-term "-"; Deutsche Bank; Monclare excluded |
+| `P8` | Q1 2023 | 21.594.024 | 14.383.500 | 15.062 | Deutsche Bank; Monclare excluded |
+| `O8` | Q2 2023 | 22.624.892 | 17.217.000 | 15.026 | Deutsche Bank; Monclare excluded |
+| `N8` | Q3 2023 | 23.655.761 | 20.050.500 | 15.526 | Deutsche Bank; Monclare excluded |
+| `M8` | Q4 2023 | 30.830.681 | 30.830.681 | 15.416 | BNI 3.643.181 + Deutsche 27.187.500; unchanged |
+| `L8` | Q1 2024 | 33.212.669 | 33.212.669 | 15.853 | BNI 6.025.169 + Deutsche 27.187.500; unchanged |
+| `K8` | Q2 2024 | 60.973.461 | 55.473.461 | 16.421 | Deutsche Jakarta 6.391.909 + Deutsche Singapore 32.812.500 + Mandiri 16.269.052; TIS Petroleum 5.500.000 excluded |
+| `J8` | Q3 2024 | 54.416.093 | 45.982.759 | 15.138 | Deutsche Jakarta 6.822.866 + Mandiri 39.159.893; TIS 8.433.333 excluded (note total 15.256.200 is 1 USD off its rows) |
+| `I8` | Q4 2024 | 66.674.903 | 61.141.570 | 16.162 | Mandiri 7.379.120 + 53.762.450; TIS 5.533.333 excluded |
+| `H8` | Q1 2025 | 69.735.820 | 59.240.182 | 16.588 | Mandiri 5.795.732 + 53.444.450; non-bank short-term excluded |
+| `G8` | Q2 2025 | 72.868.201 | 61.534.868 | 16.233 | Mandiri 5.042.416 + 56.492.452; non-bank short-term excluded |
+| `F8` | Q3 2025 | 88.478.024 | 78.268.024 | 16.680 | Mandiri 3.427.571 + 74.840.453; KCS1 9.000.000 and Indies 1.210.000 excluded |
+| `E8` | Q4 2025 | 81.357.381 | 69.317.381 | 16.782 | Mandiri 3.174.089 + 66.143.292; KCS1 7.500.000 and Indies 4.540.000 excluded |
+| `D8` | Q1 2026 | 60.904.696 | 54.604.696 | 16.993 | Mandiri 2.422.039 + 52.182.657; Indies 6.300.000 excluded |
+| `C8` | Q2 2026 | 57.680.567 | 47.180.567 | 17.856 | Mandiri 6.738.099 + 40.442.468; Indies 10.500.000 excluded |
+| `B8` | Q3 2026 | 66.608.185 | 41.190.000 | 17.998 | short-term 0; Mandiri 41.190.000; Indies 25.418.185 excluded |
+
+Exact before/after values are printed by `scripts/apply_label_corrections.py --enrg-bank-only`.
+
+---
+
+## TRIN utang_bank from bank lenders only (2026-12-06, approved by the user)
+
+**Rule:** utang_bank holds only debt whose lender is a bank (user, 2026-12-06: "semua
+utang itu harus berasal dari bank namanya aja utang bank"). This reverses CP15, which
+took the whole current portion of note 23 "Utang bank dan lembaga keuangan non-bank".
+
+**Method:** note 23 prints the current portion ("Dikurangi bagian lancar") lender by
+lender. New value = old label (the note 23 current-portion sub-total) minus the printed
+non-bank rows, x 1000 (the filings are in thousands of Rupiah). Non-bank lenders: PT
+Clipan Finance Indonesia Tbk (multifinance), PT Sahabat Finansial Keluarga, later shown
+as PT Honest Financial Technologies. Bank lenders kept: Bank Pan Indonesia, Maybank
+Indonesia, Bank Ganesha, Bank Mandiri. TRIN has no separate short-term bank loan row.
+
+Subtracting from the sub-total (not adding the bank rows) is deliberate: three filings
+do not add up internally, and the sub-total agrees with the note's total and payment
+schedule. Q1 2022: the Panin current row prints 210.127.810, but Panin total 407.420.351
+less long-term 193.524.999 is 213.895.352, which matches the sub-total. Q1 2023: the
+Bank Ganesha current row repeats Maybank's 1.705.294; the sub-total implies 1.537.438.
+Q3 2024: the rows add to 698.145.273 against a sub-total of 698.165.271 (schedule
+698.165.272, the old label).
+
+| Cell | Period | Old (Rp thousand) | Non-bank excluded | New (Rp thousand) |
+|---|---|---:|---|---:|
+| `S8` | Q1 2022 | 359.124.216 | Sahabat 3.121.527 + Clipan 140.722.511 | 215.280.178 |
+| `R8` | Q2 2022 | 590.740.287 | Sahabat 7.042.862 + Clipan 140.722.511 | 442.974.914 |
+| `Q8` | Q3 2022 | 440.102.979 | Sahabat 5.499.778 + Clipan 139.972.000 | 294.631.201 |
+| `P8` | Q4 2022 | 662.184.152 | Sahabat 7.070.082 + Clipan 139.972.000 | 515.142.070 |
+| `O8` | Q1 2023 | 672.925.827 | Sahabat 5.505.197 + Clipan 139.972.000 | 527.448.630 |
+| `N8` | Q2 2023 | 697.089.622 | Sahabat 3.888.901 + Clipan 139.972.000 | 553.228.721 |
+| `M8` | Q3 2023 | 693.018.829 | Sahabat 2.274.748 + Clipan 139.972.000 | 550.772.081 |
+| `L8` | Q4 2023 | 708.476.832 | Clipan 147.805.691 + Sahabat 970.135 | 559.701.006 |
+| `K8` | Q1 2024 | 700.131.280 | Clipan 147.400.503 + Sahabat 629.121 | 552.101.656 |
+| `J8` | Q2 2024 | 698.873.355 | Clipan 147.400.503 + Sahabat 386.636 | 551.086.216 |
+| `I8` | Q3 2024 | 698.165.272 | Clipan 147.400.503 + Sahabat 200.570 | 550.564.199 |
+| `H8` | Q4 2024 | 695.981.931 | Clipan 143.126.830 + Sahabat/Honest 34.288 | 552.820.813 |
+| `G8` | Q1 2025 | 693.083.365 | Clipan 143.126.830 + Sahabat 17.329 | 549.939.206 |
+| `F8` | Q2 2025 | 178.961.211 | Clipan 143.126.830 | 35.834.381 |
+| `E8` | Q3 2025 | 179.233.126 | Clipan 143.126.830 | 36.106.296 |
+| `D8` | Q4 2025 | 710.430.675 | Clipan 150.897.087 | 559.533.588 |
+| `C8` | Q1 2026 | 714.891.426 | Clipan 150.897.087 | 563.994.339 |
+| `B8` | Q2 2026 | 712.384.548 | Clipan 150.897.087 | 561.487.461 |
+
+Exact before/after values are printed by `scripts/apply_label_corrections.py --trin-bank-only`.
