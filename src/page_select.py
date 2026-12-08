@@ -166,13 +166,24 @@ _MIXED_BANK_ROW_RE = re.compile(
     # A row that starts with "Pinjaman" and does not name a bank, a direction ("kepada"
     # is a loan given) or a non-bank counterparty, followed on the line by an amount.
     r"^[ \t]*pinjaman(?:\s+jangka\s+pendek)?(?![^\n]*\b(?:bank|kepada|dari|berelasi|"
-    r"pemegang|karyawan|pegawai)\b)[^\n]*\d{1,3}(?:[.,]\d{3}){2,}",
+    r"pemegang|karyawan|pegawai)\b)"
+    # ...an amount on the line, or only note references and nothing else: some layers
+    # put the figures in a column block of their own ("Pinjaman 3y,27,29", ENRG 2024-26).
+    r"(?:[^\n]*\d{1,3}(?:[.,]\d{3}){2,}|"
+    r"(?:[ \t]+\d{1,2}[a-z]?(?:\s*[,&]\s*\d{1,2}[a-z]?)*)?[ \t]*$)",
     re.I | re.M)
 _BANK_NOTE_TITLE_RE = re.compile(
     r"^\s*\d{1,2}\.\s*(?:utang\s+bank\s+dan\s+lembaga\s+keuangan\s+non|"
     r"bank\s+loans?\s+and\s+non\s*[-–]?\s*bank\s+financial|"
-    r"pinjaman(?:\s+jangka\s+(?:pendek|panjang))?(?=\s*(?:\(|$|\s{2,})))", re.I | re.M)
-_CURRENT_PORTION_RE = re.compile(r"bagian\s+lancar|current\s+portion", re.I)
+    # The title ends the line, opens "(lanjutan)", or is followed by the English title,
+    # which some text layers put one space away ("20. PINJAMAN JANGKA PENDEK 20. SHORT-TERM
+    # LOAN", ENRG 2025); missing that case selected the "(lanjutan)" page instead.
+    r"pinjaman(?:\s+jangka\s+(?:pendek|panjang))?(?=\s*(?:\(|$|\s{2,}|\d{1,2}\.\s)))",
+    re.I | re.M)
+# ENRG prints "Dikurangi bagian jatuh tempo dalam satu tahun" / "current maturities".
+_CURRENT_PORTION_RE = re.compile(
+    r"bagian\s+lancar|current\s+portion|current\s+maturit|"
+    r"jatuh\s+tempo\s+dalam\s+(?:waktu\s+)?satu\s+tahun", re.I)
 
 
 def find_bank_loan_note_pages(page_texts, *, mixed_row_present: bool = True,
@@ -596,6 +607,11 @@ def select_statement_pages(pdf_path: str, *,
                        if n not in selection.share_capital_pages]
     mixed_debt = any(_MIXED_BANK_ROW_RE.search(layer.get(n, "") or "")
                      for n in statement_pages)
+    if not mixed_debt and not layer_ocrd:
+        # A statement layer typeset one character at a time ("P in ja m a n", ENRG Q2
+        # 2022) hides the row; look again in the repaired text of those pages only.
+        repaired = page_texts(pdf_path, pages=statement_pages)
+        mixed_debt = any(_MIXED_BANK_ROW_RE.search(t or "") for t in repaired.values())
     if mixed_debt:
         selection.bank_loan_pages = find_bank_loan_note_pages(
             layer, mixed_row_present=True)

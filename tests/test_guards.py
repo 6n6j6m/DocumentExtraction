@@ -1267,7 +1267,20 @@ def test_mixed_bank_loan_note_is_selected_and_kept_as_its_own_group():
     from page_select import _MIXED_BANK_ROW_RE
     assert _MIXED_BANK_ROW_RE.search(enrg[4])
     assert not _MIXED_BANK_ROW_RE.search("Pinjaman kepada pihak ketiga 3j,9 45.518.000 2.000.000")
+    # Figures in their own column block: the row is the label and note references only
+    assert _MIXED_BANK_ROW_RE.search("Liabilitas\nPinjaman 3y,27,29\nSewa 3o,22")
+    assert _MIXED_BANK_ROW_RE.search("Pinjaman jangka pendek\nUtang usaha")
+    assert not _MIXED_BANK_ROW_RE.search("Pinjaman jangka panjang Long-term loans\n")
+    assert not _MIXED_BANK_ROW_RE.search("Pinjaman bank 3y,27\n")
     assert find_bank_loan_note_pages(enrg) == [71, 74]
+    # The English title one space away still marks the first page, not "(Lanjutan)"
+    tight = {70: "20. PINJAMAN JANGKA PENDEK 20. SHORT-TERM LOAN\nPT Bank Mandiri 5.795.732",
+             71: "20. PINJAMAN JANGKA PENDEK (Lanjutan) 20. SHORT-TERM LOAN (Continued)"}
+    assert find_bank_loan_note_pages(tight) == [70]
+    # "Dikurangi bagian jatuh tempo dalam satu tahun" on the next page is the current portion
+    maturity = {77: "25. PINJAMAN JANGKA PANJANG 25. LONG-TERM LOANS\nDeutsche Bank AG 49.591.797",
+                78: "Dikurangi bagian jatuh tempo dalam satu tahun\nDeutsche Bank AG 11.550.000"}
+    assert find_bank_loan_note_pages(maturity) == [77, 78]
     assert find_bank_loan_note_pages(pages, mixed_row_present=False) == []
     groups = group_pages({4: pages[4], 70: pages[70], 71: pages[71]}, [], [70, 71])
     assert groups == {"balance_sheet": [4], "bank_note": [70, 71]}

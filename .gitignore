@@ -15,3 +15,11 @@ output/ocr_cache/
 ~$*.xlsx
 .ipynb_checkpoints/
 *.pdf
+# === claude-soul:ignore — local/runtime/personal (shared toolkit stays tracked) ===
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+.claude/inbox/
+.claude/outbox/
+.claude/worktrees/
+.claude/memory/
+.mcp.json

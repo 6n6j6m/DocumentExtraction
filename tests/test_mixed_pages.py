@@ -542,3 +542,23 @@ def test_a_share_count_scaled_by_the_rupiah_header_is_put_back():
     assert repair_share_count_scale(e, {102: page_with_full}) == []
     e.total_share = 7000000
     assert repair_share_count_scale(e, {102: page}) == []
+
+
+def test_a_shredded_block_in_a_usable_layer_is_grounded_from_pdftotext():
+    """ENRG Q3 2025 page 78, 2026-12-07: the current-maturity table is printed rotated;
+    pdfplumber shreds it into "7 4", ".8.2" lines that text_layer_spaced does not count,
+    so the page kept its layer and the Mandiri figure 74.840.453 was never grounded."""
+    from pdftext import has_shredded_block
+    shredded = "Total 277.419.454 267.688.441 Total\n" + "\n".join(
+        ["7 4", "1", "7 6", "2 0 1", ".8.2", ".0", ".3", "41", "5", "6", "00"])
+    assert has_shredded_block(shredded)
+    # A table with short cells on long lines, or a few short lines, is not shredded.
+    assert not has_shredded_block("Kas 1.234.567 2.345.678\n-\n-\nTotal 5 6 7\n" * 3)
+    pdf = ARCHIVE / "ENRG" / "Q3_2025_ENRG.pdf"
+    if not pdf.exists():
+        pytest.skip("archive not present")
+    from pdftext import LayerText, page_texts
+    text = page_texts(str(pdf), [77])[77]
+    assert isinstance(text, LayerText)
+    assert "74.840.453" not in text           # the model is still sent the layer
+    assert "74.840.453" in text.alternate     # grounding sees pdftotext's reading

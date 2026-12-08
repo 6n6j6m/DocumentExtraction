@@ -203,6 +203,47 @@ class OCRText(str):
     alternate = ""
 
 
+# A page can keep a usable layer while one block of it is shredded into short runs of
+# glyphs. ENRG Q3 2025 page 78 prints its current-maturity table rotated: pdfplumber
+# returns "7 4", ".8.2", "41" on separate lines, each under the six tokens
+# text_layer_spaced looks at, so the page is not OCR'd and grounding never finds the
+# Mandiri figure the reader read correctly. pdftotext rebuilds that block in reading
+# order. Its reading is kept as the page's alternate, for grounding only: the text the
+# model is sent (and the prompt hash) stays the pdfplumber layer.
+FRAGMENT_RUN = 8              # consecutive fragment lines that make a shredded block
+_FRAGMENT_LINE = re.compile(r"^\s*(?:\S{1,3}\s*){1,4}$")
+
+
+class LayerText(str):
+    """Page text from the PDF layer, with pdftotext's reading for verification only."""
+    alternate = ""
+
+
+def has_shredded_block(text: str) -> bool:
+    """True when FRAGMENT_RUN consecutive lines hold only a few 1-3 character tokens."""
+    run = 0
+    for line in (text or "").split("\n"):
+        if line.strip() and _FRAGMENT_LINE.match(line):
+            run += 1
+            if run >= FRAGMENT_RUN:
+                return True
+        else:
+            run = 0
+    return False
+
+
+def pdftotext_page(pdf_path: str, page_number: int) -> str:
+    """pdftotext -layout reading of one 0-indexed page; empty when unavailable."""
+    import subprocess
+    try:
+        done = subprocess.run(["pdftotext", "-layout", "-f", str(page_number + 1),
+                               "-l", str(page_number + 1), pdf_path, "-"],
+                              capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    return done.stdout if done.returncode == 0 else ""
+
+
 def _ocr_page(pdf_path: str, page_number: int, dpi: int, psm=None) -> str:
     from extract import render_pdf_page_to_image
     import io
@@ -352,6 +393,11 @@ def page_texts(pdf_path: str, pages=None, use_ocr: bool = True) -> dict:
     broken = [n for n, t in texts.items() if not text_layer_usable(t) and t.strip()]
     broken += mixed
     empty = [n for n, t in texts.items() if not t.strip()]
+    for n, t in texts.items():
+        if n not in broken and n not in empty and has_shredded_block(t):
+            text = LayerText(t)
+            text.alternate = pdftotext_page(pdf_path, n)
+            texts[n] = text
     if not use_ocr or not (broken or empty):
         return texts
 

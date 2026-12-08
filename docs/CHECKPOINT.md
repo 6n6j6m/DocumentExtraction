@@ -46,16 +46,21 @@ evaluasi yang mengukur kualitas, bukan mendemonstrasikannya*.
 
 ## Status sekarang
 
-- **HEAD:** `89a6b61` (`fix: clean up the cache of gitignore`). Working tree belum
-  di-commit; perubahan mencakup README, harness evaluasi, validasi utang, pencarian tabel
-  saham, prompt ekstraksi, checkpoint, serta workbook ground truth yang sudah berubah
-  sebelumnya. Jangan stage/commit; jangan ubah workbook tanpa persetujuan.
+- **HEAD:** `36bf89b` (`utang_bank: count bank lenders only; evaluate 25 tickers; correct
+  ENRG, TRIN and other labels`), sudah di-push. Belum di-commit (2026-12-08): perbaikan
+  `page_select` CP68, grounding pdftotext CP69 (`src/pdftext.py`, `src/extract.py`), tes
+  baru, memori `issuers/TRIN.md`, checkpoint ini. Jangan stage/commit tanpa diminta; jangan
+  ubah workbook tanpa persetujuan.
+- **`utang_bank` = hanya pemberi pinjaman bank (aturan user 2026-12-06, CP67).** Skor
+  terbaru `--variant claude`: ENRG **190/190** (CP69), TRIN **178/180** (CP68; dua sel sisa
+  adalah filing yang tidak konsisten, sudah di CORRECTIONS). APEX/AKRA/PGAS menunggu
+  keputusan user soal lender mana yang dihitung bank.
 - **Kurs USD (CP37, CP52):** `data/fx_rates_bi.csv` ada (Excel BI, 20 kuartal s.d. 2026-09-30). Sejak CP52 (2026-11-29), pembacaan kurs untuk filing USD ikut masuk grup `fx_rate` (1–2 halaman catatan mata uang asing dikirim sebagai **teks + gambar PNG** ke AI agent `extraction-reader`), sementara pembagian rasio, sanity band, penajaman pembulatan, dan fallback kurs tengah BI tetap di `src/normalize.py`.
 - **Run Antigravity (CP53/CP54):** 10 emiten dievaluasi; 104 sel ditandai = 97 konvensi
   (70 kurs AADI/EMAS, 27 cakupan `utang_bank`), 6 kesalahan sisi ekstraksi, 1 usulan label
   (RCCC Q2 2023 `total_share`). Penjawab menurut kolom `model`:
   `claude-code:antigravity-gemini`; pembanding CSV Gemini lama. 15 emiten belum dijawab.
-- **Test terakhir:** suite penuh 285 passed, 1 warning (CP56, 2026-11-29). Sebelumnya subset terukur CP52 **116 passed** (`test_fx_agent`, `test_claudecode`, `test_usage`, `test_issuer_type`, `test_guards`, 2026-11-29; suite penuh belum dijalankan ulang sejak CP51 **277 passed**). Sebelumnya 274 passed (CP48). Sebelumnya 273 passed (CP46). Sebelumnya 267 passed (CP45). Sebelumnya 265 passed (2026-11-07, CP43). Sebelumnya 262 passed (CP42), 260 passed (CP41), 258 passed (CP40), 256 passed. Sebelumnya **229 passed** (2026-10-18). Sebelumnya 184 passed. Setelah menambah guard untuk
+- **Test terakhir:** `pytest tests` 288 passed, 1 warning (CP69, 2026-12-07). Sebelumnya 287 passed (CP68). Sebelumnya suite penuh 285 passed (CP56, 2026-11-29). Sebelumnya subset terukur CP52 **116 passed** (`test_fx_agent`, `test_claudecode`, `test_usage`, `test_issuer_type`, `test_guards`, 2026-11-29; suite penuh belum dijalankan ulang sejak CP51 **277 passed**). Sebelumnya 274 passed (CP48). Sebelumnya 273 passed (CP46). Sebelumnya 267 passed (CP45). Sebelumnya 265 passed (2026-11-07, CP43). Sebelumnya 262 passed (CP42), 260 passed (CP41), 258 passed (CP40), 256 passed. Sebelumnya **229 passed** (2026-10-18). Sebelumnya 184 passed. Setelah menambah guard untuk
   menolak kombinasi API + ekstraktor agentic, `python -m pytest tests/test_agent.py -q`
   menghasilkan **24 passed**. Suite penuh belum dijalankan ulang.
 - **Audit generalisasi dari CSV eksternal:** 67 filing PURA/RCCC/TRIN/TRUK; 8 berstatus
@@ -1447,10 +1452,62 @@ Investigasi read-only: tanpa API call, tanpa perubahan kode/workbook. Bukti dari
   panjang dan lainnya"), PGAS (JBIC, IBRD: bank berdasarkan nama?). Sapuan catatan hanya
   satu filing per emiten (Q4 2024); komposisi pemberi bisa berubah antar tahun. RCCC dan DSNG
   label sudah bank saja (pipeline sebelumnya memasukkan pembiayaan).
+### CP68: rerun ENRG dan TRIN dengan aturan bank saja (2026-12-07)
+- **Skor (`evaluate_output.py --variant claude`, GT baru CP67):** ENRG **189/190** (99,47%),
+  TRIN **178/180** (98,89%).
+- **Perbaikan `page_select` (dengan tes di `test_guards.py`):**
+  - Judul catatan "20. PINJAMAN JANGKA PENDEK 20. SHORT-TERM LOAN" (judul Inggris satu spasi)
+    tidak dikenali, sehingga yang terpilih halaman "(Lanjutan)". Lookahead kini menerima
+    `\d{1,2}\.\s`.
+  - Gate baris "Pinjaman" gagal bila angka ada di blok kolom tersendiri ("Pinjaman 3y,27,29"
+    atau "Pinjaman" saja; ENRG 2024-2026). Regex kini juga menerima baris berisi label dan
+    nomor catatan saja.
+  - Layer neraca terpecah per huruf ("P in ja m a n", ENRG Q2 2022): gate kini mencoba lagi
+    pada teks halaman laporan yang sudah diperbaiki (OCR hanya halaman rusak, ter-cache).
+  - Halaman lanjutan bagian lancar dikenali juga dari "jatuh tempo dalam satu tahun" /
+    "current maturities" (ENRG Q4 2022 hal. 79).
+  - Hasil: 19/19 filing ENRG mendapat halaman catatan pinjaman (sebelumnya 6 kosong).
+- **Biaya:** ENRG 19 + 1 subagent `extraction-reader` (28 request; Q2_2024, Q3_2024,
+  Q3_2025 ditanya ulang penuh karena prompt berubah); TRIN 17 subagent di sesi sebelumnya.
+- **Sisa yang tidak cocok:**
+  - ENRG Q3 2025: pipeline abstain. Komponen Mandiri 74.840.453 benar (pdftotext hal. 78),
+    tetapi blok "Dikurangi bagian jatuh tempo" di layer pdfplumber terpecah per huruf dan
+    halaman tidak di-OCR (`text_layer_spaced` hanya menghitung baris >= 6 token), jadi
+    grounding gagal. Belum diperbaiki: memperluas deteksi akan mengubah OCR/prompt emiten lain.
+  - TRIN Q1 2022 (211.512.635 vs label 215.280.178) dan Q1 2023 (527.616.486 vs 527.448.630):
+    filing tidak konsisten internal (baris Panin Q1 2022, baris Ganesha Q1 2023). Label memakai
+    sub-total dikurangi non-bank, pipeline menjumlah baris bank tercetak. Keduanya sudah
+    tercatat di CORRECTIONS (CP67). Tidak ada usulan label baru.
+- Memori: `issuers/TRIN.md` CP17 ("bank dan non-bank keduanya masuk") diganti catatan
+  bank saja (CP67); `memory lint` ok.
+- Test: `pytest tests` **287 passed** (2026-12-07). `pytest` tanpa argumen gagal koleksi di
+  `tools/code-rag/tests` (di luar proyek).
+- Pembanding `--force` dipakai untuk menulis ulang baris CSV `_claude` dari jawaban ter-cache.
+  Run penuh ENRG/TRIN > 10 menit: jalankan di background, bukan dengan `timeout 590`.
+
+
+### CP69: grounding ENRG Q3 2025 dari bacaan pdftotext (2026-12-07)
+- **Masalah (CP68):** hal. 78 Q3_2025_ENRG mencetak tabel bagian lancar diputar; pdfplumber
+  memecahnya jadi baris pendek ("7 4", ".8.2", "41"). Baris < 6 token tidak dihitung
+  `text_layer_spaced`, jadi halaman tidak di-OCR dan Mandiri 74.840.453 tidak tergrounding.
+- **Perbaikan (`src/pdftext.py`):** `has_shredded_block` (>= 8 baris berturut-turut berisi
+  1-4 token sepanjang 1-3 karakter). Halaman layer yang memuat blok seperti itu menjadi
+  `LayerText` dengan `alternate` = `pdftotext -layout` halaman itu. `assess()` sudah
+  menggabungkan `alternate` ke teks grounding. Teks yang dikirim ke model (dan hash prompt)
+  tidak berubah, jadi tidak ada emiten yang ditanya ulang; OCR tidak berubah.
+- **Seberapa sering terpicu:** sampel 8 PDF acak (897 halaman, 120 pertama per PDF): 32
+  halaman, semuanya di Q1_2022_TOTL; 7 PDF lain nol. Dampaknya hanya grounding lebih
+  longgar di halaman itu (angka dari pdftotext juga diterima).
+- **Skor:** ENRG **190/190** (100%; sebelumnya 189/190). Rerun `--only Q3_2025 --force`, 0
+  request baru (jawaban ter-cache). TRIN tidak dirun ulang (180/180 sudah terisi; perubahan
+  hanya bisa mengubah sel yang di-abstain).
+- Test baru: `test_a_shredded_block_in_a_usable_layer_is_grounded_from_pdftotext`
+  (`tests/test_mixed_pages.py`).
+- Test: `pytest tests` **288 passed** (2026-12-07).
 
 ## Pekerjaan tertunda (urutan yang disarankan)
 
-0l. **CP67:** rerun ENRG dan TRIN, ukur; putuskan APEX/AKRA/PGAS (di atas); sapu catatan pinjaman tiap periode emiten lain.
+0l. **CP67/CP68:** ENRG/TRIN sudah dirun ulang (CP68); ENRG Q3 2025 grounding diperbaiki (CP69, ENRG 190/190). Sisa: putuskan APEX/AKRA/PGAS; sapu catatan pinjaman tiap periode emiten lain.
 
 0c. **Ukur ulang di seluruh arsip** (CP42, terputus): skala header baru dan
    `_untitled_cash_flow_after` (skrip di scratchpad hilang bersama sesi; tulis ulang:

@@ -761,6 +761,8 @@ def assess(extraction, page_texts: dict) -> dict:
     # Grounding also accepts a figure printed in the alternate OCR reading of a page
     # (see pdftext.OCR_ALTERNATE): two readings of the same pixels, either of which
     # may have misread a digit the model read correctly from the image.
+    # A layer page with a shredded block carries pdftotext's reading the same way
+    # (pdftext.LayerText).
     alternates = "\n".join(getattr(t, "alternate", "") for t in (page_texts or {}).values()
                            if getattr(t, "alternate", ""))
     if alternates:
